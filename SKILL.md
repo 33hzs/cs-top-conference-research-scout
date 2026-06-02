@@ -32,7 +32,7 @@ Ask only the questions needed to proceed:
 
 1. Clarify scope and defaults.
 2. Expand keywords by task, method, dataset, domain, and synonyms.
-3. Search sources in priority order: official proceedings, DBLP, OpenReview, CVF, ACL Anthology, Semantic Scholar, OpenAlex, arXiv, Papers with Code, GitHub, Hugging Face, project/author pages.
+3. Search sources in priority order: official proceedings, DBLP, OpenReview, CVF, ACL Anthology, Semantic Scholar, OpenAlex, arXiv, Papers with Code, GitHub, Hugging Face, project/author pages. In v0.3.0-pre, optional adapters exist only for DBLP, ACL Anthology, OpenReview, CVF, and arXiv.
 4. Build a candidate pool with provenance for every record.
 5. Verify venue and paper type. Do not treat arXiv-only work as an accepted top-conference paper without independent confirmation.
 6. Normalize records into the candidate table schema.
@@ -109,6 +109,8 @@ Read only the resources needed for the user's task:
 
 - `references/cs_top_venues.md`: read when venue filtering, tiering, paper type, or custom venue scope matters.
 - `references/source_priority.md`: read before any search plan, source triage, API/browser fallback plan, or provenance audit.
+- `references/live_source_adapter_policy.md`: read before using optional adapter scripts or interpreting adapter output.
+- `references/provenance_schema.md`: read before merging adapter records into candidate paper tables.
 - `references/search_strategy.md`: read when building queries, expanding keywords, constraining years/venues, or planning citation/code/dataset expansion.
 - `references/citation_and_verification_policy.md`: read before reporting paper acceptance status, code links, metrics, citations, or source confidence.
 - `references/uncertainty_policy.md`: read whenever evidence is incomplete, conflicting, indirect, inferred, or only from arXiv/project pages.
@@ -137,7 +139,7 @@ Use `scripts/` only for local structured inputs that the user has provided or ap
 
 ## Script Use
 
-Scripts are optional helpers. They use Python 3 standard library only and operate on local JSON/CSV/Markdown files. They do not call paid APIs, upload data, delete inputs, or read secrets.
+Scripts are optional helpers. They use Python 3 standard library only. Existing v0.2.0 scripts operate on local JSON/CSV/Markdown files. v0.3.0-pre adds optional no-key adapter scripts for public source lookup. Scripts do not call paid APIs, upload data, delete inputs, or read secrets.
 
 Typical local workflow:
 
@@ -150,3 +152,19 @@ python scripts/score_ideas.py merged_ideas.json -o ranked_ideas.json
 python scripts/build_ppt_outline.py ranked_ideas.json -o slides_outline.md
 python scripts/export_markdown_report.py --papers scored_papers.json --gaps scored_gaps.json --ideas ranked_ideas.json -o final_report.md
 ```
+
+Optional adapter-assisted workflow:
+
+```bash
+python scripts/search_sources.py --source dblp --query "RAG evaluation" -o source_results.json
+python scripts/verify_papers.py candidate_papers.json --sources dblp,acl,openreview,cvf -o verified_papers.json
+python scripts/enrich_papers.py candidate_papers.json --sources dblp,arxiv -o enriched_papers.json
+```
+
+Adapter rules:
+
+- arXiv is preprint-only and must never verify accepted conference status.
+- OpenReview acceptance requires explicit accepted/poster/oral/spotlight status.
+- ACL Findings/demo papers remain Findings/demo, not main-conference papers.
+- CVF verification applies only to clear CVPR/ICCV/ECCV main proceedings pages.
+- DBLP is metadata verification, not code or full paper-content verification.

@@ -1,12 +1,14 @@
-# v0.2.0 Pre-Release Checklist
+# v0.3.0 Pre-Release Checklist
 
-Use this checklist before tagging `v0.2.0-pre`.
+Use this checklist before tagging `v0.3.0-pre`.
 
 ## Validation
 
 - [x] `quick_validate.py` passed.
 - [x] All script `--help` commands passed.
 - [x] Script smoke chain passed.
+- [x] Adapter fixture tests passed.
+- [x] Adapter CLI `--help` commands passed.
 
 ## Demo Outputs
 
@@ -38,3 +40,13 @@ Use this checklist before tagging `v0.2.0-pre`.
 - [x] Weak/uncertain support is not presented as primary evidence.
 - [x] Findings/demo/applied/out-of-scope papers are clearly labeled.
 - [x] No code repository is called reproducibility-verified unless deeply inspected.
+
+## Adapter MVP
+
+- [x] DBLP adapter implemented as metadata/partial verification.
+- [x] ACL Anthology helper distinguishes main, Findings, and demo papers.
+- [x] OpenReview adapter verifies acceptance only when explicit.
+- [x] CVF helper verifies only clear CVPR/ICCV/ECCV main proceedings pages.
+- [x] arXiv adapter always labels records as `preprint_only`.
+- [x] `.cache/` ignored by Git.
+- [x] Semantic Scholar and OpenAlex remain deferred.

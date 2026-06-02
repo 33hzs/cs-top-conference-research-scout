@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0-pre - 2026-06-02
+
+- Added optional live-source adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv.
+- Added shared dataclass schemas for source records, paper records, verification results, and provenance entries.
+- Added local JSON cache under `.cache/source_adapters/` with `--no-cache` and `--refresh` support.
+- Added adapter CLI scripts: `search_sources.py`, `verify_papers.py`, and `enrich_papers.py`.
+- Added fixture-based adapter tests that require no live network.
+- Added live-source adapter policy and provenance schema references.
+- Preserved v0.2.0-pre local scripts, templates, and controlled demo outputs unchanged.
+- Deferred Semantic Scholar, OpenAlex, full-PDF reading, code reproducibility inspection, PPTX generation, and Zotero/BibTeX export.
+
 ## 0.2.0-pre - 2026-06-02
 
 - Prepared v0.2.0 pre-release status language and release checklist.

@@ -5,7 +5,8 @@ These Python 3 helper scripts are optional local utilities. They use only the st
 ## Safety
 
 - No paid APIs
-- No network calls
+- Existing scoring/reporting helpers make no network calls
+- Optional v0.3.0-pre adapter scripts may call public no-key source endpoints
 - No uploads
 - No destructive operations
 - No secret-file access
@@ -22,6 +23,24 @@ python scripts/build_ppt_outline.py --papers scored_papers.json --gaps scored_ga
 python scripts/export_markdown_report.py --papers scored_papers.json --gaps scored_gaps.json --ideas ranked_ideas.json -o final_report.md
 ```
 
+## Optional Adapter Flow
+
+v0.3.0-pre adds optional live-source adapter scripts. They use public no-key sources and preserve provenance. They are not required for the v0.2.0 controlled workflow.
+
+```bash
+python scripts/search_sources.py --source dblp --query "Self-RAG" -o source_results.json
+python scripts/verify_papers.py candidate_papers.json --sources dblp,acl,openreview,cvf -o verified_papers.json
+python scripts/enrich_papers.py candidate_papers.json --sources dblp,arxiv -o enriched_papers.json
+```
+
+Cache controls:
+
+- Default: read/write `.cache/source_adapters/`
+- `--no-cache`: do not read or write cache
+- `--refresh`: bypass existing cache and overwrite cache
+
+arXiv remains preprint-only. Semantic Scholar and OpenAlex are deferred.
+
 ## Help
 
 Every executable script supports `--help`.
@@ -34,6 +53,9 @@ python scripts/deduplicate_ideas.py --help
 python scripts/score_ideas.py --help
 python scripts/build_ppt_outline.py --help
 python scripts/export_markdown_report.py --help
+python scripts/search_sources.py --help
+python scripts/verify_papers.py --help
+python scripts/enrich_papers.py --help
 ```
 
 ## Provenance

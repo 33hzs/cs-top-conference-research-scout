@@ -1,0 +1,14 @@
+{
+  "notes": [
+    {
+      "id": "synthetic123",
+      "invitation": "ICLR.cc/2024/Conference/-/Submission",
+      "content": {
+        "title": {"value": "Synthetic Self-Reflective RAG"},
+        "authors": {"value": ["Ada Example", "Grace Sample"]},
+        "venue": {"value": "ICLR 2024 poster"},
+        "decision": {"value": "Accept (poster)"}
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 `cs-top-conference-research-scout` is a reusable Agent Skill for computer science research scouting. It helps an AI research agent search top-tier CS conference literature, verify paper status, screen and cluster papers, identify evidence-grounded research gaps, generate feasible research ideas, rank those ideas, and draft a clear academic presentation outline.
 
-Version `0.2.0-pre` is a controlled workflow skill pre-release. It provides workflow rules, rubrics, templates, tests, local helper scripts, and two controlled real demo outputs with audits. It is not a live search engine and does not yet include live API adapters for DBLP, Semantic Scholar, OpenReview, OpenAlex, arXiv, or other services.
+Version `0.3.0-pre` is a controlled workflow skill pre-release. It provides workflow rules, rubrics, templates, tests, local helper scripts, two controlled real demo outputs with audits, and an optional minimal live-source adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv. It is not a live search engine and does not provide publication-grade automation.
 
 All generated research outputs require human verification against official or trusted sources before being used in a thesis proposal, manuscript, presentation, or supervisor decision. This skill is not a publication-ready literature review generator.
 
@@ -30,9 +30,9 @@ The repository is designed for Claude Code, Codex, Cursor, and other agents that
 - Academic PPT outline with speaker notes
 - Optional PPTX plan when a PPTX-capable tool is available
 
-## v0.2.0 Pre-Release Status
+## v0.3.0 Pre-Release Status
 
-This pre-release is suitable for controlled research-scouting demos and agent workflow testing. It is not v1.0-ready.
+This pre-release is suitable for controlled research-scouting demos, source-verification experiments, and agent workflow testing. It is not v1.0-ready.
 
 What works:
 
@@ -46,14 +46,17 @@ What works:
 - PPT outline generation
 - Local safe helper scripts
 - Two controlled real demos with audits
+- Optional no-key adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv
+- Local JSON cache under `.cache/source_adapters/`
 
 What does not work yet:
 
-- No live API adapters
 - No automatic full-PDF reading
 - No automatic code reproducibility verification
 - No publication-grade guarantee
 - No default PPTX generation
+- No Semantic Scholar or OpenAlex adapters yet
+- No Zotero/BibTeX export yet
 - Citation counts are not used as a primary ranking signal
 
 Controlled demo outputs:
@@ -62,6 +65,28 @@ Controlled demo outputs:
 - [RAG reliability demo](examples/demo_outputs/rag_reliability_demo/)
 
 Both demos are marked **keep after revision** after audit. They demonstrate workflow behavior, not exhaustive coverage or publication-ready scholarship.
+
+## Optional Live-Source Adapter MVP
+
+v0.3.0-pre adds optional adapter scripts:
+
+```bash
+python scripts/search_sources.py --source dblp --query "Self-RAG" -o results.json
+python scripts/verify_papers.py candidate_papers.json --sources dblp,acl,openreview,cvf -o verified.json
+python scripts/enrich_papers.py candidate_papers.json --sources dblp,arxiv -o enriched.json
+```
+
+Adapters are no-key by default and use public sources. They fail softly, preserve provenance, and mark uncertainty instead of fabricating fields.
+
+Trust rules:
+
+- DBLP verifies bibliographic metadata such as title, venue, and year; it is not full official proceedings proof when ambiguous.
+- ACL Anthology verifies ACL-family venue, year, paper type, and Anthology URL, including main vs Findings/demo distinction.
+- OpenReview verifies accepted/poster/oral/spotlight status only when explicit.
+- CVF verifies CVPR/ICCV/ECCV accepted main proceedings pages only when page context is clear.
+- arXiv verifies preprint metadata only and can never verify accepted conference status.
+
+Semantic Scholar and OpenAlex are deferred to a later release and must not be used as acceptance-verification sources in v0.3.0-pre.
 
 ## Installation
 
@@ -114,9 +139,10 @@ The default output is a Markdown research report plus a PPT outline. PPTX genera
 
 ## Limitations
 
-- v0.2.0-pre is a controlled workflow repository, not a live literature-search engine.
-- Live API adapters are not implemented yet.
-- API adapters are planned for later versions.
+- v0.3.0-pre is a controlled workflow repository with optional adapters, not a live literature-search engine.
+- Adapter outputs are aids for provenance and verification, not a substitute for human review.
+- API keys are not required.
+- Semantic Scholar and OpenAlex adapters are deferred.
 - It does not perform automatic full-PDF reading.
 - It does not automatically inspect code repositories for reproducibility.
 - It is not a publication-ready literature review generator.
@@ -128,7 +154,8 @@ The default output is a Markdown research report plus a PPT outline. PPTX genera
 
 ## Roadmap
 
-- Add optional public API adapters for DBLP, OpenReview, Semantic Scholar, OpenAlex, arXiv, and venue proceedings.
+- Harden optional public adapters and add more fixture-based tests.
+- Add Semantic Scholar and OpenAlex enrichment adapters after the MVP stabilizes.
 - Add BibTeX and CSL export.
 - Add official-proceedings URL helpers for major CS venues.
 - Add stronger duplicate detection with optional embeddings when available.
@@ -158,4 +185,4 @@ License audit notes:
 
 ## Repository Status
 
-GitHub pre-release files are included: `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `RELEASE_CHECKLIST.md`, `VERSION`, `.gitignore`, tests, examples, templates, and helper scripts. The repository is ready for controlled `v0.2.0-pre` review, not v1.0 publication claims.
+GitHub pre-release files are included: `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `RELEASE_CHECKLIST.md`, `VERSION`, `.gitignore`, tests, examples, templates, adapters, and helper scripts. The repository is ready for controlled `v0.3.0-pre` review, not v1.0 publication claims.

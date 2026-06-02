@@ -1,0 +1,23 @@
+{
+  "result": {
+    "hits": {
+      "hit": [
+        {
+          "info": {
+            "key": "conf/naacl/Example24",
+            "title": "Synthetic RAG Evaluation Paper.",
+            "authors": {
+              "author": [
+                {"text": "Ada Example"},
+                {"text": "Grace Sample"}
+              ]
+            },
+            "year": "2024",
+            "venue": "NAACL",
+            "url": "https://dblp.org/rec/conf/naacl/Example24"
+          }
+        }
+      ]
+    }
+  }
+}
