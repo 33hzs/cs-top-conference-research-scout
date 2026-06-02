@@ -24,7 +24,7 @@ Use this checklist before tagging `v0.3.0-pre`.
 
 ## Repository Files
 
-- [x] README updated for v0.2.0 pre-release.
+- [x] README updated for v0.3.0 pre-release.
 - [x] SECURITY.md reviewed.
 - [x] LICENSE present.
 - [x] CONTRIBUTING.md present.
