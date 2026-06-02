@@ -48,6 +48,7 @@ What works:
 - Two controlled real demos with audits
 - Optional no-key adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv
 - Local JSON cache under `.cache/source_adapters/`
+- Small adapter-assisted live smoke sanity check under `tests/adapter_live_smoke/`
 
 What does not work yet:
 
@@ -87,6 +88,8 @@ Trust rules:
 - arXiv verifies preprint metadata only and can never verify accepted conference status.
 
 Semantic Scholar and OpenAlex are deferred to a later release and must not be used as acceptance-verification sources in v0.3.0-pre.
+
+A small adapter-assisted live smoke test is recorded in `tests/adapter_live_smoke/`. It checks known-paper behavior for ACL Anthology, OpenReview, CVF, DBLP, and arXiv, including an arXiv-only preprint case. This is a sanity check only: fixture-based tests remain the default reproducible validation path, and live adapter outputs remain provenance helpers rather than publication-grade verification.
 
 ## Installation
 

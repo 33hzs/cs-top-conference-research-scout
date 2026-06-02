@@ -7,6 +7,7 @@
 - Added local JSON cache under `.cache/source_adapters/` with `--no-cache` and `--refresh` support.
 - Added adapter CLI scripts: `search_sources.py`, `verify_papers.py`, and `enrich_papers.py`.
 - Added fixture-based adapter tests that require no live network.
+- Added a small adapter-assisted live smoke sanity check and hardened URL/ID lookup behavior, while keeping adapters as provenance helpers rather than publication-grade verification.
 - Added live-source adapter policy and provenance schema references.
 - Preserved v0.2.0-pre local scripts, templates, and controlled demo outputs unchanged.
 - Deferred Semantic Scholar, OpenAlex, full-PDF reading, code reproducibility inspection, PPTX generation, and Zotero/BibTeX export.
