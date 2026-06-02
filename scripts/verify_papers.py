@@ -47,6 +47,9 @@ def merge_verification(row: dict, source: str, normalized: dict, strict: bool) -
     status = normalized.get("acceptance_verification_status", "uncertain")
     provenance = row.setdefault("source_records", [])
     provenance.extend(normalized.get("source_records", []))
+    for field in ["authors", "year", "venue", "paper_type"]:
+        if not row.get(field) and normalized.get(field):
+            row[field] = normalized[field]
     row.setdefault("verified_fields", [])
     for field in normalized.get("verified_fields", []):
         if field not in row["verified_fields"]:

@@ -1,0 +1,273 @@
+[
+  {
+    "paper_id": "INT-ARES",
+    "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+    "expected_adapter": "acl",
+    "relevance_score": 75,
+    "acl_url": "https://aclanthology.org/2024.naacl-long.20/",
+    "source_records": [
+      {
+        "source_name": "acl",
+        "source_url": "https://aclanthology.org/2024.naacl-long.20/",
+        "retrieved_at": "2026-06-02T21:50:32.699476+00:00",
+        "source_trust_level": "official_proceedings",
+        "fields_verified": [
+          "title",
+          "year",
+          "venue",
+          "paper_type",
+          "acl_url"
+        ],
+        "fields_uncertain": [
+          "code"
+        ],
+        "notes": "ACL Anthology verifies ACL-family venue/page metadata. Findings and demo tracks remain explicitly labeled."
+      }
+    ],
+    "year": "2024",
+    "venue": "NAACL",
+    "paper_type": "main conference",
+    "verified_fields": [
+      "title",
+      "year",
+      "venue",
+      "paper_type",
+      "acl_url"
+    ],
+    "uncertain_fields": [
+      "code"
+    ],
+    "verification_notes": "acl: ACL Anthology official page verifies ACL-family paper metadata and type.",
+    "acceptance_verification_status": "verified",
+    "official_url": "https://aclanthology.org/2024.naacl-long.20/"
+  },
+  {
+    "paper_id": "INT-ACL-FINDINGS",
+    "title": "Structured Pruning for Large Language Models Using Coupled Components Elimination and Minor Fine-tuning",
+    "expected_adapter": "acl",
+    "relevance_score": 55,
+    "acl_url": "https://aclanthology.org/2024.findings-naacl.1/",
+    "source_records": [
+      {
+        "source_name": "acl",
+        "source_url": "https://aclanthology.org/2024.findings-naacl.1/",
+        "retrieved_at": "2026-06-02T21:50:32.948735+00:00",
+        "source_trust_level": "official_proceedings",
+        "fields_verified": [
+          "title",
+          "year",
+          "venue",
+          "paper_type",
+          "acl_url"
+        ],
+        "fields_uncertain": [
+          "code"
+        ],
+        "notes": "ACL Anthology verifies ACL-family venue/page metadata. Findings and demo tracks remain explicitly labeled."
+      }
+    ],
+    "year": "2024",
+    "venue": "NAACL",
+    "paper_type": "findings",
+    "verified_fields": [
+      "title",
+      "year",
+      "venue",
+      "paper_type",
+      "acl_url"
+    ],
+    "uncertain_fields": [
+      "main_conference_status",
+      "code"
+    ],
+    "verification_notes": "acl: ACL Anthology page is verified, but this is not a main-conference research paper.",
+    "acceptance_verification_status": "partially_verified"
+  },
+  {
+    "paper_id": "INT-SELF-RAG",
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "expected_adapter": "openreview",
+    "relevance_score": 80,
+    "openreview_url": "https://openreview.net/forum?id=hSyW5go0v8",
+    "source_records": [
+      {
+        "source_name": "openreview",
+        "source_url": "https://openreview.net/forum?id=hSyW5go0v8",
+        "retrieved_at": "2026-06-02T21:50:34.474260+00:00",
+        "source_trust_level": "official_review_platform",
+        "fields_verified": [
+          "title",
+          "openreview_url"
+        ],
+        "fields_uncertain": [
+          "accepted_status",
+          "paper_type"
+        ],
+        "notes": "OpenReview acceptance is verified only when status/venue explicitly says accepted, poster, oral, or spotlight."
+      }
+    ],
+    "authors": [
+      "Akari Asai",
+      "Zeqiu Wu",
+      "Yizhong Wang",
+      "Avirup Sil",
+      "Hannaneh Hajishirzi"
+    ],
+    "year": "2024",
+    "venue": "ICLR 2024 oral",
+    "paper_type": "openreview record",
+    "verified_fields": [
+      "title",
+      "venue",
+      "status",
+      "openreview_url"
+    ],
+    "uncertain_fields": [
+      "code"
+    ],
+    "verification_notes": "openreview: OpenReview status/venue text explicitly indicates accepted/poster/oral/spotlight status.",
+    "acceptance_verification_status": "verified",
+    "official_url": "https://openreview.net/forum?id=hSyW5go0v8"
+  },
+  {
+    "paper_id": "INT-M3T",
+    "title": "M3T: Three-Dimensional Medical Image Classifier Using Multi-Plane and Multi-Slice Transformer",
+    "expected_adapter": "cvf",
+    "relevance_score": 70,
+    "cvf_url": "https://openaccess.thecvf.com/content/CVPR2022/html/Jang_M3T_Three-Dimensional_Medical_Image_Classifier_Using_Multi-Plane_and_Multi-Slice_Transformer_CVPR_2022_paper.html",
+    "source_records": [
+      {
+        "source_name": "cvf",
+        "source_url": "https://openaccess.thecvf.com/content/CVPR2022/html/Jang_M3T_Three-Dimensional_Medical_Image_Classifier_Using_Multi-Plane_and_Multi-Slice_Transformer_CVPR_2022_paper.html",
+        "retrieved_at": "2026-06-02T21:50:35.993697+00:00",
+        "source_trust_level": "official_proceedings",
+        "fields_verified": [
+          "cvf_url"
+        ],
+        "fields_uncertain": [
+          "code"
+        ],
+        "notes": "CVF verifies accepted main proceedings only when page context is CVPR/ICCV/ECCV main proceedings, not workshop pages."
+      }
+    ],
+    "year": "2022",
+    "venue": "CVPR",
+    "paper_type": "main conference",
+    "verified_fields": [
+      "title",
+      "year",
+      "venue",
+      "paper_type",
+      "cvf_url"
+    ],
+    "uncertain_fields": [
+      "code"
+    ],
+    "verification_notes": "cvf: CVF Open Access main proceedings page verifies accepted CVPR/ICCV/ECCV paper status.",
+    "acceptance_verification_status": "verified",
+    "official_url": "https://openaccess.thecvf.com/content/CVPR2022/html/Jang_M3T_Three-Dimensional_Medical_Image_Classifier_Using_Multi-Plane_and_Multi-Slice_Transformer_CVPR_2022_paper.html"
+  },
+  {
+    "paper_id": "INT-BEIR",
+    "title": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+    "expected_adapter": "dblp",
+    "relevance_score": 70,
+    "dblp_url": "https://dblp.org/rec/conf/nips/Thakur0RSG21",
+    "source_records": [
+      {
+        "source_name": "dblp",
+        "source_url": "https://dblp.org/rec/conf/nips/Thakur0RSG21",
+        "retrieved_at": "2026-06-02T21:50:41.178660+00:00",
+        "source_trust_level": "trusted_metadata",
+        "fields_verified": [
+          "title",
+          "year",
+          "venue",
+          "dblp_url"
+        ],
+        "fields_uncertain": [
+          "paper_type",
+          "acceptance_status"
+        ],
+        "notes": "DBLP record XML verifies bibliographic metadata; it is not full official proceedings proof when venue context is ambiguous."
+      }
+    ],
+    "authors": [
+      "Nandan Thakur",
+      "Nils Reimers 0001",
+      "Andreas Rücklé",
+      "Abhishek Srivastava",
+      "Iryna Gurevych"
+    ],
+    "year": "2021",
+    "venue": "NeurIPS Datasets and Benchmarks",
+    "paper_type": "metadata",
+    "verified_fields": [
+      "title",
+      "year",
+      "venue",
+      "dblp_url"
+    ],
+    "uncertain_fields": [
+      "paper_type",
+      "acceptance_status",
+      "oral_poster_spotlight",
+      "code"
+    ],
+    "verification_notes": "dblp: DBLP verifies CS bibliographic metadata but does not by itself prove full official proceedings context when ambiguous.",
+    "acceptance_verification_status": "partially_verified"
+  },
+  {
+    "paper_id": "INT-ARXIV-ONLY",
+    "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+    "expected_adapter": "arxiv",
+    "relevance_score": 65,
+    "arxiv_url": "https://arxiv.org/abs/2312.10997",
+    "source_records": [
+      {
+        "source_name": "arxiv",
+        "source_url": "http://arxiv.org/abs/2312.10997v5",
+        "retrieved_at": "2026-06-02T21:50:43.100675+00:00",
+        "source_trust_level": "preprint_only",
+        "fields_verified": [
+          "title",
+          "authors",
+          "arxiv_url"
+        ],
+        "fields_uncertain": [
+          "accepted_status",
+          "venue"
+        ],
+        "notes": "arXiv is preprint-only support; it cannot verify conference acceptance."
+      }
+    ],
+    "authors": [
+      "Yunfan Gao",
+      "Yun Xiong",
+      "Xinyu Gao",
+      "Kangxiang Jia",
+      "Jinliu Pan",
+      "Yuxi Bi",
+      "Yi Dai",
+      "Jiawei Sun",
+      "Meng Wang",
+      "Haofen Wang"
+    ],
+    "year": "2023",
+    "venue": "arXiv",
+    "paper_type": "preprint",
+    "verified_fields": [
+      "title",
+      "authors",
+      "arxiv_url"
+    ],
+    "uncertain_fields": [
+      "accepted_status",
+      "venue",
+      "paper_type"
+    ],
+    "verification_notes": "arxiv: arXiv verifies preprint metadata only and must never be used to verify accepted conference status.",
+    "arxiv_support_status": "preprint_only",
+    "acceptance_verification_status": "preprint_only"
+  }
+]

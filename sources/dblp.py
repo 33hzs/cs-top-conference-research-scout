@@ -64,7 +64,11 @@ class DBLPAdapter(SourceAdapter):
         if "dblp.org/rec/" in identifier:
             xml_url = identifier.rstrip("/").removesuffix(".html") + ".xml"
             try:
-                xml_text = self.fetch_text(xml_url, {"identifier": identifier})
+                try:
+                    xml_text = self.fetch_text(xml_url, {"identifier": identifier})
+                except AdapterError:
+                    mirror_url = xml_url.replace("https://dblp.org/", "https://dblp.uni-trier.de/")
+                    xml_text = self.fetch_text(mirror_url, {"identifier": identifier, "mirror": True})
                 root = ET.fromstring(xml_text)
                 entry = next(iter(root), None)
                 if entry is None:

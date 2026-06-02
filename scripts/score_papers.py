@@ -61,6 +61,8 @@ def paper_type_group(raw: str) -> str:
     text = str(raw or "").lower()
     if "workshop" in text:
         return "workshop"
+    if "findings" in text or "demo" in text:
+        return "non-main"
     if "arxiv" in text or "preprint" in text:
         return "preprint"
     if "journal" in text:
@@ -82,7 +84,7 @@ def venue_points(row: dict) -> float:
     tier = str(row.get("venue_tier", "")).upper()
     if ptype_group == "preprint" and not row.get("official_url"):
         return 3
-    if ptype_group == "workshop":
+    if ptype_group in {"workshop", "non-main"}:
         return 7 if venue in S_TIER or tier == "S" else 6
     if ptype_group in {"journal", "survey", "dataset/benchmark", "system/tool"}:
         return 9 if venue in S_TIER or tier == "S" else 8
@@ -109,7 +111,7 @@ def category(score: float, row: dict) -> str:
     ptype = str(row.get("paper_type", "")).lower()
     if "excluded" in str(row.get("category", "")).lower():
         return "Excluded"
-    if "arxiv" in ptype and not row.get("official_url"):
+    if ("arxiv" in ptype or "preprint" in ptype or row.get("acceptance_verification_status") == "preprint_only") and not row.get("official_url"):
         return "Peripheral"
     if score >= 80:
         return "Core"
@@ -121,6 +123,8 @@ def category(score: float, row: dict) -> str:
 
 
 def score(row: dict) -> dict:
+    if not row.get("verification_status") and row.get("acceptance_verification_status"):
+        row["verification_status"] = row["acceptance_verification_status"]
     relevance = clamp(num(row.get("relevance_score"), 60), 0, 100) / 100 * WEIGHTS["topic_relevance"]
     venue = venue_points(row)
     novelty = clamp(num(row.get("method_novelty"), 60), 0, 100) / 100 * WEIGHTS["method_novelty"]
@@ -132,7 +136,7 @@ def score(row: dict) -> dict:
     row["screening_score"] = total
     row["category"] = category(total, row)
     ptype = str(row.get("paper_type", "")).lower()
-    if "arxiv" in ptype and not row.get("official_url"):
+    if ("arxiv" in ptype or "preprint" in ptype or row.get("acceptance_verification_status") == "preprint_only") and not row.get("official_url"):
         row["verification_status"] = row.get("verification_status") or "unverified-preprint"
         note = "arXiv-only record cannot be treated as accepted without official verification."
         row["notes"] = f"{row.get('notes', '')} {note}".strip()

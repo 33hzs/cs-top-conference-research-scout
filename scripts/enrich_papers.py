@@ -58,6 +58,10 @@ def enrich(row: dict, source: str, normalized: dict) -> dict:
         row["authors"] = normalized["authors"]
     if not row.get("year") and normalized.get("year"):
         row["year"] = normalized["year"]
+    if not row.get("venue") and normalized.get("venue"):
+        row["venue"] = normalized["venue"]
+    if not row.get("paper_type") and normalized.get("paper_type"):
+        row["paper_type"] = normalized["paper_type"]
     if not row.get("title") and normalized.get("title"):
         row["title"] = normalized["title"]
     return row
