@@ -41,8 +41,12 @@ class ACLAnthologyAdapter(SourceAdapter):
     def lookup(self, identifier: str) -> SourceRecord | None:
         url = identifier if identifier.startswith("http") else f"https://aclanthology.org/{identifier.strip('/')}/"
         html = self.fetch_text(url, {"identifier": identifier})
-        title_match = re.search(r"<h1[^>]*>(.*?)</h1>", html, re.S | re.I)
-        title = clean_html_text(re.sub(r"<[^>]+>", " ", title_match.group(1))) if title_match else ""
+        title_match = re.search(r"<h1[^>]*>(.*?)</h1>|<h2[^>]*id=['\"]?title['\"]?[^>]*>(.*?)</h2>", html, re.S | re.I)
+        if not title_match:
+            title_match = re.search(r'<meta[^>]+name=["\']citation_title["\'][^>]+content=["\']([^"\']+)["\']', html, re.S | re.I)
+        raw_title = next((g for g in title_match.groups() if g), "") if title_match else ""
+        title = clean_html_text(re.sub(r"<[^>]+>", " ", raw_title)) if raw_title else ""
+        authors = re.findall(r'<meta[^>]+name=["\']citation_author["\'][^>]+content=["\']([^"\']+)["\']', html, re.I)
         venue_match = re.search(r"(?i)(ACL|EMNLP|NAACL|Findings of [^<]+|Proceedings of [^<]+)", html)
         anthology_id = re.search(r"/(20\d{2}\.[^/]+)/?", url)
         key = anthology_id.group(1) if anthology_id else ""
@@ -54,6 +58,7 @@ class ACLAnthologyAdapter(SourceAdapter):
             source_url=url,
             raw={"html_excerpt": clean_html_text(html[:2000]), "anthology_id": key},
             title=title,
+            authors=authors,
             year=year_match.group(1) if year_match else "",
             venue=venue,
             paper_type=paper_type,

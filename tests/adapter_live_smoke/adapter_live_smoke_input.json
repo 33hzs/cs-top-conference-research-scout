@@ -1,0 +1,33 @@
+[
+  {
+    "paper_id": "LIVE-ARES",
+    "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+    "expected_adapter": "acl",
+    "acl_url": "https://aclanthology.org/2024.naacl-long.20/"
+  },
+  {
+    "paper_id": "LIVE-SELF-RAG",
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "expected_adapter": "openreview",
+    "openreview_url": "https://openreview.net/forum?id=hSyW5go0v8"
+  },
+  {
+    "paper_id": "LIVE-M3T",
+    "title": "M3T: Three-Dimensional Medical Image Classifier Using Multi-Plane and Multi-Slice Transformer",
+    "expected_adapter": "cvf",
+    "cvf_url": "https://openaccess.thecvf.com/content/CVPR2022/html/Jang_M3T_Three-Dimensional_Medical_Image_Classifier_Using_Multi-Plane_and_Multi-Slice_Transformer_CVPR_2022_paper.html"
+  },
+  {
+    "paper_id": "LIVE-BEIR",
+    "title": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+    "expected_adapter": "openreview,dblp",
+    "openreview_url": "https://openreview.net/forum?id=wCu6T5xFjeJ",
+    "dblp_url": "https://dblp.org/rec/conf/nips/Thakur0RSG21"
+  },
+  {
+    "paper_id": "LIVE-ARXIV-ONLY",
+    "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+    "expected_adapter": "arxiv",
+    "arxiv_url": "https://arxiv.org/abs/2312.10997"
+  }
+]

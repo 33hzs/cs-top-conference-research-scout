@@ -24,10 +24,37 @@ METADATA_SOURCES = {"dblp"}
 PREPRINT_SOURCES = {"arxiv"}
 
 
+def source_identifier(row: dict, source: str) -> str:
+    """Prefer source-specific URLs/IDs when the input already has them."""
+    direct = str(row.get(f"{source}_url") or "")
+    official = str(row.get("official_url") or "")
+    if direct:
+        return direct
+    if source == "acl" and "aclanthology.org" in official:
+        return official
+    if source == "openreview" and "openreview.net" in official:
+        return official
+    if source == "cvf" and "openaccess.thecvf.com" in official:
+        return official
+    if source == "arxiv" and "arxiv.org" in official:
+        return official
+    if source == "dblp" and "dblp.org" in official:
+        return official
+    return ""
+
+
 def merge_verification(row: dict, source: str, normalized: dict, strict: bool) -> dict:
     status = normalized.get("acceptance_verification_status", "uncertain")
     provenance = row.setdefault("source_records", [])
     provenance.extend(normalized.get("source_records", []))
+    row.setdefault("verified_fields", [])
+    for field in normalized.get("verified_fields", []):
+        if field not in row["verified_fields"]:
+            row["verified_fields"].append(field)
+    row.setdefault("uncertain_fields", [])
+    for field in normalized.get("uncertain_fields", []):
+        if field not in row["uncertain_fields"]:
+            row["uncertain_fields"].append(field)
     notes = [str(row.get("verification_notes") or row.get("notes") or "")]
     if normalized.get("notes"):
         notes.append(f"{source}: {normalized['notes']}")
@@ -36,6 +63,8 @@ def merge_verification(row: dict, source: str, normalized: dict, strict: bool) -
     if source in PREPRINT_SOURCES:
         row.setdefault("arxiv_url", normalized.get("arxiv_url", ""))
         row.setdefault("arxiv_support_status", "preprint_only")
+        if not row.get("acceptance_verification_status") and not row.get("verification_status"):
+            row["acceptance_verification_status"] = "preprint_only"
         return row
 
     if source in METADATA_SOURCES:
@@ -81,7 +110,12 @@ def main() -> int:
         for source in sources:
             adapter = load_adapter(source, cache, 20)
             try:
-                matches = adapter.search(SourceQuery(query=title, title=title, venue=venue if source != "arxiv" else "", year=year, limit=3))
+                identifier = source_identifier(row, source)
+                if identifier:
+                    match = adapter.lookup(identifier)
+                    matches = [match] if match else []
+                else:
+                    matches = adapter.search(SourceQuery(query=title, title=title, venue=venue if source != "arxiv" else "", year=year, limit=3))
                 if not matches:
                     out.setdefault("adapter_warnings", []).append({"source": source, "category": "no_match"})
                     continue

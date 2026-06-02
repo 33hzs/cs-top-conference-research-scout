@@ -1,0 +1,193 @@
+[
+  {
+    "paper_id": "LIVE-ARES",
+    "title": "ARES: An Automated Evaluation Framework for Retrieval-Augmented Generation Systems",
+    "expected_adapter": "acl",
+    "acl_url": "https://aclanthology.org/2024.naacl-long.20/",
+    "source_records": [
+      {
+        "source_name": "acl",
+        "source_url": "https://aclanthology.org/2024.naacl-long.20/",
+        "retrieved_at": "2026-06-02T21:26:48.953691+00:00",
+        "source_trust_level": "official_proceedings",
+        "fields_verified": [
+          "title",
+          "year",
+          "venue",
+          "paper_type",
+          "acl_url"
+        ],
+        "fields_uncertain": [
+          "code"
+        ],
+        "notes": "ACL Anthology verifies ACL-family venue/page metadata. Findings and demo tracks remain explicitly labeled."
+      }
+    ],
+    "verified_fields": [
+      "title",
+      "year",
+      "venue",
+      "paper_type",
+      "acl_url"
+    ],
+    "uncertain_fields": [
+      "code"
+    ],
+    "verification_notes": "acl: ACL Anthology official page verifies ACL-family paper metadata and type.",
+    "acceptance_verification_status": "verified",
+    "official_url": "https://aclanthology.org/2024.naacl-long.20/"
+  },
+  {
+    "paper_id": "LIVE-SELF-RAG",
+    "title": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+    "expected_adapter": "openreview",
+    "openreview_url": "https://openreview.net/forum?id=hSyW5go0v8",
+    "source_records": [
+      {
+        "source_name": "openreview",
+        "source_url": "https://openreview.net/forum?id=hSyW5go0v8",
+        "retrieved_at": "2026-06-02T21:26:52.485085+00:00",
+        "source_trust_level": "official_review_platform",
+        "fields_verified": [
+          "title",
+          "openreview_url"
+        ],
+        "fields_uncertain": [
+          "accepted_status",
+          "paper_type"
+        ],
+        "notes": "OpenReview acceptance is verified only when status/venue explicitly says accepted, poster, oral, or spotlight."
+      }
+    ],
+    "verified_fields": [
+      "title",
+      "venue",
+      "status",
+      "openreview_url"
+    ],
+    "uncertain_fields": [
+      "code"
+    ],
+    "verification_notes": "openreview: OpenReview status/venue text explicitly indicates accepted/poster/oral/spotlight status.",
+    "acceptance_verification_status": "verified",
+    "official_url": "https://openreview.net/forum?id=hSyW5go0v8"
+  },
+  {
+    "paper_id": "LIVE-M3T",
+    "title": "M3T: Three-Dimensional Medical Image Classifier Using Multi-Plane and Multi-Slice Transformer",
+    "expected_adapter": "cvf",
+    "cvf_url": "https://openaccess.thecvf.com/content/CVPR2022/html/Jang_M3T_Three-Dimensional_Medical_Image_Classifier_Using_Multi-Plane_and_Multi-Slice_Transformer_CVPR_2022_paper.html",
+    "source_records": [
+      {
+        "source_name": "cvf",
+        "source_url": "https://openaccess.thecvf.com/content/CVPR2022/html/Jang_M3T_Three-Dimensional_Medical_Image_Classifier_Using_Multi-Plane_and_Multi-Slice_Transformer_CVPR_2022_paper.html",
+        "retrieved_at": "2026-06-02T21:27:34.363304+00:00",
+        "source_trust_level": "official_proceedings",
+        "fields_verified": [
+          "cvf_url"
+        ],
+        "fields_uncertain": [
+          "code"
+        ],
+        "notes": "CVF verifies accepted main proceedings only when page context is CVPR/ICCV/ECCV main proceedings, not workshop pages."
+      }
+    ],
+    "verified_fields": [
+      "title",
+      "year",
+      "venue",
+      "paper_type",
+      "cvf_url"
+    ],
+    "uncertain_fields": [
+      "code"
+    ],
+    "verification_notes": "cvf: CVF Open Access main proceedings page verifies accepted CVPR/ICCV/ECCV paper status.",
+    "acceptance_verification_status": "verified",
+    "official_url": "https://openaccess.thecvf.com/content/CVPR2022/html/Jang_M3T_Three-Dimensional_Medical_Image_Classifier_Using_Multi-Plane_and_Multi-Slice_Transformer_CVPR_2022_paper.html"
+  },
+  {
+    "paper_id": "LIVE-BEIR",
+    "title": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+    "expected_adapter": "openreview,dblp",
+    "openreview_url": "https://openreview.net/forum?id=wCu6T5xFjeJ",
+    "dblp_url": "https://dblp.org/rec/conf/nips/Thakur0RSG21",
+    "adapter_warnings": [
+      {
+        "category": "source_unavailable",
+        "message": "openreview HTTP error 404: https://api2.openreview.net/notes?id=wCu6T5xFjeJ",
+        "source_name": "openreview"
+      }
+    ],
+    "source_records": [
+      {
+        "source_name": "dblp",
+        "source_url": "https://dblp.org/rec/conf/nips/Thakur0RSG21",
+        "retrieved_at": "2026-06-02T21:28:03.992072+00:00",
+        "source_trust_level": "trusted_metadata",
+        "fields_verified": [
+          "title",
+          "year",
+          "venue",
+          "dblp_url"
+        ],
+        "fields_uncertain": [
+          "paper_type",
+          "acceptance_status"
+        ],
+        "notes": "DBLP record XML verifies bibliographic metadata; it is not full official proceedings proof when venue context is ambiguous."
+      }
+    ],
+    "verified_fields": [
+      "title",
+      "year",
+      "venue",
+      "dblp_url"
+    ],
+    "uncertain_fields": [
+      "paper_type",
+      "acceptance_status",
+      "oral_poster_spotlight",
+      "code"
+    ],
+    "verification_notes": "dblp: DBLP verifies CS bibliographic metadata but does not by itself prove full official proceedings context when ambiguous.",
+    "acceptance_verification_status": "partially_verified"
+  },
+  {
+    "paper_id": "LIVE-ARXIV-ONLY",
+    "title": "Retrieval-Augmented Generation for Large Language Models: A Survey",
+    "expected_adapter": "arxiv",
+    "arxiv_url": "https://arxiv.org/abs/2312.10997",
+    "source_records": [
+      {
+        "source_name": "arxiv",
+        "source_url": "http://arxiv.org/abs/2312.10997v5",
+        "retrieved_at": "2026-06-02T21:28:08.361043+00:00",
+        "source_trust_level": "preprint_only",
+        "fields_verified": [
+          "title",
+          "authors",
+          "arxiv_url"
+        ],
+        "fields_uncertain": [
+          "accepted_status",
+          "venue"
+        ],
+        "notes": "arXiv is preprint-only support; it cannot verify conference acceptance."
+      }
+    ],
+    "verified_fields": [
+      "title",
+      "authors",
+      "arxiv_url"
+    ],
+    "uncertain_fields": [
+      "accepted_status",
+      "venue",
+      "paper_type"
+    ],
+    "verification_notes": "arxiv: arXiv verifies preprint metadata only and must never be used to verify accepted conference status.",
+    "arxiv_support_status": "preprint_only",
+    "acceptance_verification_status": "preprint_only"
+  }
+]

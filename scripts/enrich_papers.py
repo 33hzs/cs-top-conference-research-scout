@@ -20,6 +20,25 @@ from sources.errors import AdapterError
 from sources.records import SourceQuery
 
 
+def source_identifier(row: dict, source: str) -> str:
+    """Prefer source-specific URLs/IDs when the input already has them."""
+    direct = str(row.get(f"{source}_url") or "")
+    official = str(row.get("official_url") or "")
+    if direct:
+        return direct
+    if source == "acl" and "aclanthology.org" in official:
+        return official
+    if source == "openreview" and "openreview.net" in official:
+        return official
+    if source == "cvf" and "openaccess.thecvf.com" in official:
+        return official
+    if source == "arxiv" and "arxiv.org" in official:
+        return official
+    if source == "dblp" and "dblp.org" in official:
+        return official
+    return ""
+
+
 def enrich(row: dict, source: str, normalized: dict) -> dict:
     row.setdefault("source_records", []).extend(normalized.get("source_records", []))
     if source == "dblp" and normalized.get("dblp_url"):
@@ -33,6 +52,8 @@ def enrich(row: dict, source: str, normalized: dict) -> dict:
     if source == "arxiv" and normalized.get("arxiv_url"):
         row.setdefault("arxiv_url", normalized["arxiv_url"])
         row.setdefault("arxiv_support_status", "preprint_only")
+        if not row.get("acceptance_verification_status") and not row.get("verification_status"):
+            row["acceptance_verification_status"] = "preprint_only"
     if not row.get("authors") and normalized.get("authors"):
         row["authors"] = normalized["authors"]
     if not row.get("year") and normalized.get("year"):
@@ -66,7 +87,12 @@ def main() -> int:
         for source in sources:
             adapter = load_adapter(source, cache, 20)
             try:
-                matches = adapter.search(SourceQuery(query=title, title=title, venue=venue if source != "arxiv" else "", year=year, limit=2))
+                identifier = source_identifier(row, source)
+                if identifier:
+                    match = adapter.lookup(identifier)
+                    matches = [match] if match else []
+                else:
+                    matches = adapter.search(SourceQuery(query=title, title=title, venue=venue if source != "arxiv" else "", year=year, limit=2))
                 if matches:
                     out = enrich(out, source, adapter.normalize(matches[0]).to_dict())
             except AdapterError as exc:

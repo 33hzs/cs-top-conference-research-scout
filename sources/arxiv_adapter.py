@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+import re
 import urllib.parse
 import xml.etree.ElementTree as ET
 
-from .base import SourceAdapter
+from .base import SourceAdapter, clean_html_text
+from .errors import AdapterError
 from .records import PaperRecord, SourceQuery, SourceRecord, VerificationResult
 
 
@@ -29,9 +31,12 @@ class ArxivAdapter(SourceAdapter):
     def lookup(self, identifier: str) -> SourceRecord | None:
         arxiv_id = identifier.rsplit("/", 1)[-1].replace("abs/", "")
         url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode({"id_list": arxiv_id})
-        xml_text = self.fetch_text(url, {"identifier": identifier})
-        records = self._records_from_xml(xml_text, url)
-        return records[0] if records else None
+        try:
+            xml_text = self.fetch_text(url, {"identifier": identifier})
+            records = self._records_from_xml(xml_text, url)
+            return records[0] if records else None
+        except (AdapterError, ET.ParseError):
+            return self._lookup_abs_page(arxiv_id)
 
     def verify_acceptance(self, record: SourceRecord) -> VerificationResult:
         return VerificationResult(
@@ -90,6 +95,37 @@ class ArxivAdapter(SourceAdapter):
             )
             records.append(record)
         return records
+
+    def _lookup_abs_page(self, arxiv_id: str) -> SourceRecord | None:
+        url = f"https://arxiv.org/abs/{arxiv_id}"
+        html = self.fetch_text(url, {"identifier": arxiv_id, "fallback": "abs"})
+        title_match = re.search(r'<h1[^>]*class=["\']title[^"\']*["\'][^>]*>(.*?)</h1>', html, re.S | re.I)
+        authors_match = re.search(r'<div[^>]*class=["\']authors["\'][^>]*>(.*?)</div>', html, re.S | re.I)
+        title = clean_html_text(re.sub(r"<[^>]+>", " ", title_match.group(1))).removeprefix("Title:").strip() if title_match else ""
+        authors_text = clean_html_text(re.sub(r"<[^>]+>", " ", authors_match.group(1))).removeprefix("Authors:").strip() if authors_match else ""
+        authors = [a.strip() for a in authors_text.split(",") if a.strip()]
+        year_match = re.search(r"(20\d{2})", html)
+        record = SourceRecord(
+            source_name=self.name,
+            source_url=url,
+            raw={"request_url": url, "fallback": "arxiv_abs_page"},
+            title=title,
+            authors=authors,
+            year=year_match.group(1) if year_match else "",
+            venue="arXiv",
+            paper_type="preprint",
+            status="preprint_only",
+            identifiers={"arxiv_id": arxiv_id},
+        )
+        record.provenance.append(
+            self.provenance(
+                url,
+                verified=["title", "authors", "arxiv_url"] if title else ["arxiv_url"],
+                uncertain=["accepted_status", "venue"],
+                notes="arXiv abs page fallback verifies preprint metadata only; it cannot verify conference acceptance.",
+            )
+        )
+        return record
 
 
 def get_adapter(**kwargs) -> ArxivAdapter:

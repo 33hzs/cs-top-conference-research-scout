@@ -20,6 +20,9 @@ class OpenReviewAdapter(SourceAdapter):
         data = self.fetch_json(url, {"query": text, "limit": query.limit})
         notes = data.get("notes", []) or data.get("results", [])
         records = [self._record_from_note(note, f"https://openreview.net/forum?id={note.get('id', '')}") for note in notes]
+        paper_records = [record for record in records if record.title]
+        if paper_records:
+            records = paper_records
         if query.year:
             records = [r for r in records if str(query.year) in (r.year or str(r.raw))]
         return records[: query.limit]
@@ -34,12 +37,33 @@ class OpenReviewAdapter(SourceAdapter):
         return self._record_from_note(notes[0], f"https://openreview.net/forum?id={forum_id}")
 
     def verify_acceptance(self, record: SourceRecord) -> VerificationResult:
-        text = " ".join(str(x).lower() for x in [record.status, record.venue, record.raw])
+        content = record.raw.get("content", {}) if isinstance(record.raw, dict) else {}
+
+        def content_value(key: str) -> str:
+            item = content.get(key, "")
+            if isinstance(item, dict):
+                return str(item.get("value", ""))
+            return str(item)
+
+        status_text = " ".join(
+            str(x).lower()
+            for x in [
+                record.status,
+                record.venue,
+                content_value("decision"),
+                content_value("status"),
+                content_value("venue"),
+                content_value("venueid"),
+                content_value("_bibtex"),
+            ]
+        )
         accepted_terms = ["accepted", "accept", "poster", "oral", "spotlight"]
         rejected_terms = ["withdrawn", "rejected", "desk rejected"]
-        if any(term in text for term in rejected_terms):
+        has_acceptance = any(term in status_text for term in accepted_terms) and any(v in status_text for v in ["iclr", "neurips", "icml"])
+        has_rejection = any(term in status_text for term in rejected_terms)
+        if has_rejection and not has_acceptance:
             return VerificationResult("rejected", ["title"], ["accepted_status"], record.source_url, "OpenReview record indicates rejected or withdrawn status.")
-        if any(term in text for term in accepted_terms) and any(v in text for v in ["iclr", "neurips", "icml"]):
+        if has_acceptance:
             return VerificationResult(
                 "verified",
                 ["title", "venue", "status", "openreview_url"],

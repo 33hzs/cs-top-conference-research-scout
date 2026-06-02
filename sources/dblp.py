@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import xml.etree.ElementTree as ET
 import urllib.parse
 
 from .base import SourceAdapter
@@ -60,6 +61,41 @@ class DBLPAdapter(SourceAdapter):
         return records
 
     def lookup(self, identifier: str) -> SourceRecord | None:
+        if "dblp.org/rec/" in identifier:
+            xml_url = identifier.rstrip("/").removesuffix(".html") + ".xml"
+            try:
+                xml_text = self.fetch_text(xml_url, {"identifier": identifier})
+                root = ET.fromstring(xml_text)
+                entry = next(iter(root), None)
+                if entry is None:
+                    return None
+                title = (entry.findtext("title") or "").rstrip(".")
+                authors = [a.text or "" for a in entry.findall("author")]
+                year = entry.findtext("year") or ""
+                venue = entry.findtext("booktitle") or entry.findtext("journal") or ""
+                record = SourceRecord(
+                    source_name=self.name,
+                    source_url=identifier,
+                    raw={"dblp_xml_url": xml_url, "entry_type": entry.tag},
+                    title=title,
+                    authors=authors,
+                    year=year,
+                    venue=venue,
+                    paper_type="metadata",
+                    status="metadata_verified",
+                    identifiers={"dblp_key": entry.attrib.get("key", "")},
+                )
+                record.provenance.append(
+                    self.provenance(
+                        identifier,
+                        verified=["title", "year", "venue", "dblp_url"],
+                        uncertain=["paper_type", "acceptance_status"],
+                        notes="DBLP record XML verifies bibliographic metadata; it is not full official proceedings proof when venue context is ambiguous.",
+                    )
+                )
+                return record
+            except (ET.ParseError, AdapterError):
+                return None
         records = self.search(SourceQuery(query=identifier, limit=1))
         return records[0] if records else None
 
