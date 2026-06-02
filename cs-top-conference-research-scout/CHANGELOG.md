@@ -1,0 +1,19 @@
+# Changelog
+
+## 0.2.0-pre - 2026-06-02
+
+- Prepared v0.2.0 pre-release status language and release checklist.
+- Added two controlled real demo outputs under `examples/demo_outputs/`.
+- Added medical image classification demo with audit-and-revision workflow.
+- Revised the medical demo with stricter core/anchor separation: 7 direct/low-label core papers plus foundational/adjacent anchors.
+- Added RAG reliability demo as a second-domain generalization test.
+- Audited and revised the RAG demo with evidence downgrading: 13 direct-core papers after audit.
+- Explicitly labeled CRAG and ClashEval as NeurIPS Datasets and Benchmarks benchmark/core anchors in the RAG demo.
+- Demonstrated demo evidence downgrading, weak-support separation, and paper-type hygiene across two domains.
+- Added demo README files and top-level demo-output caveats.
+- Retained known limitations: no live API adapters, no automatic full-PDF reading, no automatic code reproducibility verification, no publication-grade guarantee, and no default PPTX generation.
+
+## 0.1.0 - 2026-06-02
+
+- Initial GitHub-ready skill repository.
+- Added CS top-conference venue defaults, source priority, verification policy, screening rubric, reading framework, gap analysis framework, idea generation and scoring rubrics, PPT outline template, templates, scripts, demos, and tests.

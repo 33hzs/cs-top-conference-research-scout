@@ -1,0 +1,28 @@
+# Expected Output Checklist
+
+- [ ] Asks clarifying questions if scope is missing.
+- [ ] Uses default assumptions when scope is sufficient.
+- [ ] Does not run a real search during smoke test.
+- [ ] Builds candidate paper table schema.
+- [ ] Preserves source provenance fields.
+- [ ] Preserves official URL, arXiv URL, code URL, verified fields, uncertain fields, and verification status fields.
+- [ ] Applies paper scoring rubric.
+- [ ] Distinguishes paper type and acceptance status.
+- [ ] Treats arXiv-only papers as preprints unless acceptance is independently verified.
+- [ ] Marks GitHub/code links unverified until matched to the paper.
+- [ ] Builds paper cluster matrix.
+- [ ] Builds Gap Evidence Matrix.
+- [ ] Includes negative and contradictory evidence fields.
+- [ ] Does not create gaps without evidence.
+- [ ] Empty `supporting_papers` receives `support_count=0`, `evidence_backed=false`, and a warning.
+- [ ] Marks too-complete papers/clusters as hard to extend instead of forcing weak ideas.
+- [ ] Generates 0-3 idea seeds per paper without forcing one per paper.
+- [ ] Allows a paper to generate zero idea seeds.
+- [ ] Merges and ranks topic-level ideas.
+- [ ] Marks token-overlap idea deduplication as requiring manual review.
+- [ ] Includes first experiment, validating result, kill result, and failure interpretation for final ideas.
+- [ ] Generates PPT outline before PPTX.
+- [ ] Keeps main slides cluster/gap/idea-driven, not one paper per slide by default.
+- [ ] `build_ppt_outline.py` works with `--papers`, `--gaps`, and `--ideas`.
+- [ ] Marks uncertainty clearly.
+- [ ] Does not fabricate real papers, links, metrics, or code repositories.

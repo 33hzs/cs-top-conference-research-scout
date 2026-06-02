@@ -1,0 +1,30 @@
+# Quality Checklist
+
+- [ ] The skill has a valid `SKILL.md`.
+- [ ] The description is clear enough for skill activation.
+- [ ] The workflow is complete.
+- [ ] The venue list is included.
+- [ ] Venue tiering is included and user-overridable.
+- [ ] Source priority is included.
+- [ ] Paper type distinctions are included.
+- [ ] arXiv-only papers are not treated as accepted papers without verification.
+- [ ] GitHub/code links remain unverified until matched to the paper.
+- [ ] Ambiguous broad topics trigger clarifying questions.
+- [ ] The paper screening rubric is included.
+- [ ] Layered reading is included.
+- [ ] Paper clustering is included.
+- [ ] Gap analysis framework is included.
+- [ ] Idea generation framework is included.
+- [ ] Idea scoring rubric is included.
+- [ ] PPT outline template is included.
+- [ ] Citation and verification policy is included.
+- [ ] Uncertainty policy is included.
+- [ ] Scripts are safe and non-destructive.
+- [ ] Scripts do not require paid API keys.
+- [ ] Scripts support `--help` and fail safely on malformed inputs.
+- [ ] Scripts preserve provenance fields.
+- [ ] No fabricated examples are presented as real search results.
+- [ ] Demo prompts are included.
+- [ ] Edge-case tests cover ambiguous scope, arXiv-only status, and too-complete papers.
+- [ ] README is GitHub-ready.
+- [ ] License and security files exist.
