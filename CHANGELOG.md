@@ -5,6 +5,7 @@
 - Prepared final public-facing documentation and usage examples for the future `v0.5.0` release target without changing the current local version.
 - Added concise usage, workflow, and validation guides.
 - Added adapter-assisted, offline, RAG reliability, medical imaging, and report/PPT outline prompt examples.
+- Added draft v0.5.0 release notes and final release readiness checklist for later manual release packaging.
 - Kept `examples/demo_outputs/` unchanged and retained all non-publication-ready demo caveats.
 
 ## 0.3.0-pre - 2026-06-02

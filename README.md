@@ -78,6 +78,8 @@ Both demos are marked **keep after revision** after audit. They demonstrate work
 - [Usage guide](docs/USAGE_GUIDE.md)
 - [Workflow overview](docs/WORKFLOW_OVERVIEW.md)
 - [Validation guide](docs/VALIDATION_GUIDE.md)
+- [Draft v0.5.0 release notes](RELEASE_NOTES_v0.5.0_DRAFT.md)
+- [Final v0.5.0 release readiness checklist](FINAL_RELEASE_READINESS_v0.5.0.md)
 
 ## Optional Live-Source Adapter MVP
 

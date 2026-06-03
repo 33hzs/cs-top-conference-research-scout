@@ -42,6 +42,9 @@ Use this checklist before final local release packaging. The current local versi
 - [x] Public-facing prompt examples added under `examples/`.
 - [x] Script documentation updated.
 - [x] Adapter policy and provenance schema reviewed.
+- [x] Draft v0.5.0 release notes present.
+- [x] Final release readiness document present.
+- [x] `VERSION` intentionally remains `0.3.0-pre` until explicit final release approval.
 
 ## Evidence Hygiene
 
