@@ -1,5 +1,12 @@
 # Changelog
 
+## Local - Unreleased
+
+- Prepared final public-facing documentation and usage examples for the future `v0.5.0` release target without changing the current local version.
+- Added concise usage, workflow, and validation guides.
+- Added adapter-assisted, offline, RAG reliability, medical imaging, and report/PPT outline prompt examples.
+- Kept `examples/demo_outputs/` unchanged and retained all non-publication-ready demo caveats.
+
 ## 0.3.0-pre - 2026-06-02
 
 - Added optional live-source adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv.

@@ -1,6 +1,6 @@
-# v0.3.0 Pre-Release Checklist
+# v0.5.0 Local Completion Checklist
 
-Use this checklist before tagging `v0.3.0-pre`.
+Use this checklist before final local release packaging. The current local version may remain `0.3.0-pre` until final packaging, but the intended public target is `v0.5.0`.
 
 ## Validation
 
@@ -30,12 +30,18 @@ Use this checklist before tagging `v0.3.0-pre`.
 
 ## Repository Files
 
-- [x] README updated for v0.3.0 pre-release.
+- [x] README updated for current local status and v0.5.0 final target.
+- [x] README states the final public target is v0.5.0 without claiming v1.0 or publication-grade readiness.
+- [x] SKILL.md is consistent with optional adapter and validation workflow boundaries.
 - [x] SECURITY.md reviewed.
 - [x] LICENSE present.
 - [x] CONTRIBUTING.md present.
 - [x] CHANGELOG.md updated.
 - [x] VERSION file present.
+- [x] Usage, workflow, and validation docs present under `docs/`.
+- [x] Public-facing prompt examples added under `examples/`.
+- [x] Script documentation updated.
+- [x] Adapter policy and provenance schema reviewed.
 
 ## Evidence Hygiene
 
@@ -56,3 +62,12 @@ Use this checklist before tagging `v0.3.0-pre`.
 - [x] arXiv adapter always labels records as `preprint_only`.
 - [x] `.cache/` ignored by Git.
 - [x] Semantic Scholar and OpenAlex remain deferred.
+
+## Documentation Readiness
+
+- [x] Documentation says this is a controlled workflow skill, not a live search engine.
+- [x] Documentation says adapters are optional provenance helpers.
+- [x] Documentation says generated outputs are not publication-ready without human verification.
+- [x] Documentation says full-PDF reading, code reproducibility inspection, default PPTX generation, Semantic Scholar, and OpenAlex remain deferred.
+- [x] Fixture tests are described as the default reproducible validation path.
+- [x] Live smoke and integration smoke tests are described as sanity checks only.

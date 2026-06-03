@@ -2,7 +2,7 @@
 
 `cs-top-conference-research-scout` is a reusable Agent Skill for computer science research scouting. It helps an AI research agent search top-tier CS conference literature, verify paper status, screen and cluster papers, identify evidence-grounded research gaps, generate feasible research ideas, rank those ideas, and draft a clear academic presentation outline.
 
-Version `0.3.0-pre` is a controlled workflow skill pre-release. It provides workflow rules, rubrics, templates, tests, local helper scripts, two controlled real demo outputs with audits, and an optional minimal live-source adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv. It is not a live search engine and does not provide publication-grade automation.
+Version `0.3.0-pre` is the current local development version. The planned final public target is `v0.5.0`, a mature controlled workflow release that preserves the same evidence-hygiene boundaries. The repository provides workflow rules, rubrics, templates, tests, local helper scripts, two controlled real demo outputs with audits, and an optional minimal live-source adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv. It is not a live search engine and does not provide publication-grade automation.
 
 All generated research outputs require human verification against official or trusted sources before being used in a thesis proposal, manuscript, presentation, or supervisor decision. This skill is not a publication-ready literature review generator.
 
@@ -33,6 +33,8 @@ The repository is designed for Claude Code, Codex, Cursor, and other agents that
 ## v0.3.0 Pre-Release Status
 
 This pre-release is suitable for controlled research-scouting demos, source-verification experiments, and agent workflow testing. It is not v1.0-ready.
+
+The local completion roadmap targets a future `v0.5.0` release. Until final packaging, `VERSION` may remain `0.3.0-pre`; do not interpret this as v1.0 readiness or publication-grade automation.
 
 What works:
 
@@ -70,6 +72,12 @@ Controlled demo outputs:
 - [RAG reliability demo](examples/demo_outputs/rag_reliability_demo/)
 
 Both demos are marked **keep after revision** after audit. They demonstrate workflow behavior, not exhaustive coverage or publication-ready scholarship.
+
+## Documentation
+
+- [Usage guide](docs/USAGE_GUIDE.md)
+- [Workflow overview](docs/WORKFLOW_OVERVIEW.md)
+- [Validation guide](docs/VALIDATION_GUIDE.md)
 
 ## Optional Live-Source Adapter MVP
 
@@ -136,6 +144,14 @@ Use cs-top-conference-research-scout to scout recent Tier S/A papers on lightwei
 ```
 
 More examples are in `examples/`.
+
+Additional public-facing examples:
+
+- [Adapter-assisted literature scout](examples/adapter_assisted_literature_scout_prompt.md)
+- [Verified RAG reliability scout](examples/verified_rag_reliability_scout_prompt.md)
+- [Medical image classification with adapter help](examples/medical_image_classification_adapter_prompt.md)
+- [Report and PPT outline from existing records](examples/report_and_ppt_outline_prompt.md)
+- [No-adapter offline workflow](examples/no_adapter_offline_workflow_prompt.md)
 
 ## Default Venue Scope
 

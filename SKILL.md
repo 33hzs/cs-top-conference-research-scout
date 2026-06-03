@@ -14,6 +14,7 @@ Use this skill to scout computer science literature from top venues, verify pape
 - For deep research tasks, first state a short research plan, assumptions, source priorities, and verification strategy.
 - For presentation tasks, generate the Markdown outline first. Generate PPTX only if the user explicitly requests it or approves the outline and a PPTX-capable tool is available.
 - Never run broad live searches without a topic and at least a rough area/task/method/dataset direction.
+- Treat optional adapters as provenance helpers, not publication-grade verification or full literature-search automation.
 
 ## Clarify Scope
 
@@ -149,8 +150,9 @@ python scripts/score_papers.py normalized_papers.json -o scored_papers.json
 python scripts/score_gaps.py gaps.json -o scored_gaps.json
 python scripts/deduplicate_ideas.py idea_seeds.json -o merged_ideas.json
 python scripts/score_ideas.py merged_ideas.json -o ranked_ideas.json
-python scripts/build_ppt_outline.py ranked_ideas.json -o slides_outline.md
+python scripts/validate_records.py scored_papers.json
 python scripts/export_markdown_report.py --papers scored_papers.json --gaps scored_gaps.json --ideas ranked_ideas.json -o final_report.md
+python scripts/build_ppt_outline.py --papers scored_papers.json --gaps scored_gaps.json --ideas ranked_ideas.json -o slides_outline.md
 ```
 
 Optional adapter-assisted workflow:

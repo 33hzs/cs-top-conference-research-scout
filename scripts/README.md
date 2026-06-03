@@ -2,6 +2,8 @@
 
 These Python 3 helper scripts are optional local utilities. They use only the standard library.
 
+The current local development version may remain `v0.3.0-pre` while the final public target is prepared as `v0.5.0`. Scripts are controlled workflow helpers, not a live search engine or publication-grade automation.
+
 ## Safety
 
 - No paid APIs
