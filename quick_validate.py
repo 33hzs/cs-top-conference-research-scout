@@ -44,6 +44,10 @@ REQUIRED_FILES = [
     "references/provenance_schema.md",
     "tests/adapter_mvp_test_plan.md",
     "tests/adapter_cli_smoke_test.md",
+    "tests/adapter_live_smoke/adapter_live_smoke_report.md",
+    "tests/adapter_workflow_integration/README.md",
+    "tests/adapter_workflow_integration/adapter_workflow_report.md",
+    "tests/adapter_workflow_integration/adapter_workflow_scored_papers.json",
     "tests/run_adapter_fixture_tests.py",
     "tests/fixtures/dblp_search_result.json",
     "tests/fixtures/acl_anthology_page.html",
@@ -74,6 +78,7 @@ REQUIRED_TEXT = {
         "not a publication-ready literature review generator",
         "Optional Live-Source Adapter MVP",
         "Semantic Scholar and OpenAlex are deferred",
+        "adapter_workflow_integration",
     ],
     ".gitignore": [".cache/"],
     "references/live_source_adapter_policy.md": [
@@ -116,6 +121,21 @@ REQUIRED_TEXT = {
     "examples/demo_outputs/medical_image_classification_demo/medical_image_classification_demo_report.md": [
         "7 direct or low-label core papers",
         "not publication-ready",
+    ],
+    "tests/adapter_live_smoke/adapter_live_smoke_report.md": [
+        "sanity check",
+        "not a publication-ready literature review",
+        "preprint_only",
+    ],
+    "tests/adapter_workflow_integration/README.md": [
+        "integration sanity check",
+        "not publication-grade verification",
+        "Fixture tests remain the default reproducible test path",
+    ],
+    "tests/adapter_workflow_integration/adapter_workflow_report.md": [
+        "INT-ARXIV-ONLY",
+        "preprint",
+        "partially_verified",
     ],
 }
 

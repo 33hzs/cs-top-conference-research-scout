@@ -1,6 +1,6 @@
 # Adapter Live Smoke Report
 
-This is a small adapter-assisted smoke test for the v0.3.0-pre adapter MVP. It is not a research demo and not a publication-ready literature review.
+This is a small adapter-assisted smoke sanity check for the v0.3.0-pre adapter MVP. It is not a research demo and not a publication-ready literature review.
 
 No PPTX was generated. No `examples/demo_outputs/` files were modified.
 
