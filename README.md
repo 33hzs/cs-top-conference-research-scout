@@ -50,6 +50,7 @@ What works:
 - Local JSON cache under `.cache/source_adapters/`
 - Small adapter-assisted live smoke sanity check under `tests/adapter_live_smoke/`
 - Small adapter-to-workflow integration sanity check under `tests/adapter_workflow_integration/`
+- Local dependency-free schema/provenance validation for adapter and workflow outputs
 
 What does not work yet:
 
@@ -91,6 +92,8 @@ Trust rules:
 Semantic Scholar and OpenAlex are deferred to a later release and must not be used as acceptance-verification sources in v0.3.0-pre.
 
 Small adapter-assisted smoke tests are recorded in `tests/adapter_live_smoke/` and `tests/adapter_workflow_integration/`. They check known-paper behavior and adapter-to-workflow compatibility, including an arXiv-only preprint case. These are sanity checks only: fixture-based tests remain the default reproducible validation path, and live adapter outputs remain provenance helpers rather than publication-grade verification. The controlled demo outputs under `examples/demo_outputs/` were not modified by these adapter smoke tests.
+
+Schema/provenance validation is available with `scripts/validate_records.py`. It is local and dependency-free, allows partial or uncertain records when they are labeled, and catches provenance drift across verify, enrich, score, and report workflows. Passing validation does not prove publication-grade correctness; human verification against official sources is still required.
 
 ## Installation
 

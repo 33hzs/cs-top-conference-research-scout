@@ -21,6 +21,7 @@ python scripts/deduplicate_ideas.py idea_seeds.json -o merged_ideas.json
 python scripts/score_ideas.py merged_ideas.json -o ranked_ideas.json
 python scripts/build_ppt_outline.py --papers scored_papers.json --gaps scored_gaps.json --ideas ranked_ideas.json -o slides_outline.md
 python scripts/export_markdown_report.py --papers scored_papers.json --gaps scored_gaps.json --ideas ranked_ideas.json -o final_report.md
+python scripts/validate_records.py scored_papers.json
 ```
 
 ## Optional Adapter Flow
@@ -41,6 +42,19 @@ Cache controls:
 
 arXiv remains preprint-only. Semantic Scholar and OpenAlex are deferred.
 
+## Schema And Provenance Validation
+
+`validate_records.py` is a dependency-free local validator for adapter and workflow outputs. It catches provenance drift across verify, enrich, score, and report generation while allowing partial or uncertain records when they are labeled.
+
+```bash
+python scripts/validate_records.py tests/adapter_live_smoke/adapter_live_smoke_records.json
+python scripts/validate_records.py tests/adapter_workflow_integration/adapter_workflow_verified.json
+python scripts/validate_records.py tests/adapter_workflow_integration/adapter_workflow_enriched.json
+python scripts/validate_records.py tests/adapter_workflow_integration/adapter_workflow_scored_papers.json
+```
+
+Use `--strict` to make missing provenance/schema fields fail, and `--allow-partial` when a strict workflow intentionally accepts labeled partial records. Validation is not publication-grade correctness; human verification against official sources is still required.
+
 ## Help
 
 Every executable script supports `--help`.
@@ -56,6 +70,7 @@ python scripts/export_markdown_report.py --help
 python scripts/search_sources.py --help
 python scripts/verify_papers.py --help
 python scripts/enrich_papers.py --help
+python scripts/validate_records.py --help
 ```
 
 ## Provenance

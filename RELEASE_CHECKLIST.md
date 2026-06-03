@@ -11,6 +11,7 @@ Use this checklist before tagging `v0.3.0-pre`.
 - [x] Adapter CLI `--help` commands passed.
 - [x] Adapter-assisted live smoke sanity check completed; fixture tests remain the default reproducible test path.
 - [x] Adapter-to-workflow integration sanity check completed; not exhaustive validation.
+- [x] Schema/provenance validation passed for checked-in adapter smoke and workflow artifacts.
 
 ## Demo Outputs
 

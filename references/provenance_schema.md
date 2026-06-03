@@ -51,3 +51,17 @@ Every adapter-produced paper record should preserve the source evidence used to 
 ## Non-Override Rule
 
 Enrichment sources must not override official verification. arXiv must never upgrade a paper to accepted status.
+
+## Local Validation
+
+Use `scripts/validate_records.py` to check adapter and workflow outputs for provenance drift. The validator is local, dependency-free, and designed to allow partial or uncertain records when they are labeled.
+
+Validation checks include:
+
+- required paper fields such as title, year, venue, paper type, and acceptance verification status;
+- required provenance fields such as source name, source URL, retrieval time, trust level, verified fields, uncertain fields, and notes;
+- arXiv-only records staying `preprint_only`;
+- DBLP metadata-only records not becoming full acceptance proof;
+- Findings, demo, workshop, and preprint records remaining distinguishable from main conference papers.
+
+Passing validation does not prove publication-grade correctness. Human verification against official sources is still required before academic use.
