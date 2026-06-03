@@ -1,4 +1,6 @@
-# CS Top Conference Research Scout
+# CS TopConf Research Scout
+
+[English](README.md) | [简体中文](README.zh-CN.md)
 
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![Version](https://img.shields.io/badge/version-v0.5.0-brightgreen)
@@ -6,9 +8,18 @@
 ![Agent Skill](https://img.shields.io/badge/agent%20skill-Codex%20%7C%20Claude%20Code%20%7C%20Cursor-purple)
 ![Status](https://img.shields.io/badge/status-controlled%20workflow-orange)
 
-From CS research topic to verified candidate papers, research gaps, ranked ideas, and supervisor-meeting PPT outline.
+From research topics to verified papers, evidence-backed gaps, ranked ideas, and supervisor-ready PPT outlines.
 
 `cs-top-conference-research-scout` is a reusable Agent Skill for computer science research scouting. It helps Codex, Claude Code, Cursor, and similar AI coding/research agents structure top-conference literature search, paper verification, candidate screening, gap analysis, idea generation, report writing, and academic PPT outline creation.
+
+## Why This Project Is Useful
+
+- Reduces prompt engineering burden for literature scouting and idea mining.
+- Prevents arXiv/preprint confusion by keeping accepted venue status explicit.
+- Forces research gaps to be supported by traceable evidence.
+- Avoids idea hallucination by allowing weak ideas to be rejected.
+- Turns literature review work into supervisor-ready report and PPT outline material.
+- Works with Codex, Claude Code, Cursor, and similar agents that can follow `SKILL.md`.
 
 ## What This Project Is
 
@@ -36,7 +47,7 @@ Recommended input: topic, keywords, venue scope, time window, paper-type rules, 
 Copyable prompt for Codex / Claude Code / Cursor:
 
 ```text
-Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS]. Find candidate papers, select at least 10 core papers if enough verified papers exist, build a gap evidence matrix, rank research ideas, and generate a supervisor-meeting PPT outline. Generate PPTX only if supported. Preserve provenance and uncertainty.
+Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS]. Find candidate papers, select at least 10 core papers if enough verified papers exist, build a Gap Evidence Matrix, rank research ideas, and generate a supervisor-meeting PPT outline. Generate PPTX only if supported. Preserve provenance and uncertainty.
 ```
 
 Expected one-step outputs:
@@ -54,15 +65,51 @@ Expected one-step outputs:
 ## Workflow
 
 ```mermaid
-flowchart LR
-    A["Topic / Scope"] --> B["Search / Verify Sources"]
-    B --> C["Candidate Paper Pool"]
-    C --> D["Screen + Core Papers"]
-    D --> E["Paper Clusters"]
-    E --> F["Gap Evidence Matrix"]
-    F --> G["Idea Ranking"]
-    G --> H["Markdown Report"]
-    H --> I["PPT Outline"]
+flowchart TB
+    subgraph Input["Input Layer"]
+        A["Topic"]
+        B["Keywords"]
+        C["Venue Scope"]
+        D["Years"]
+    end
+
+    subgraph Evidence["Evidence Layer"]
+        E["Source Search"]
+        F["Venue & Paper-Type Verification"]
+        G["Provenance + Uncertainty Tracking"]
+    end
+
+    subgraph Synthesis["Synthesis Layer"]
+        H["Candidate Pool"]
+        I["Core Paper Selection"]
+        J["Paper Clusters"]
+        K["Gap Evidence Matrix"]
+        L["Ranked Ideas"]
+    end
+
+    subgraph Deliverables["Deliverable Layer"]
+        M["Markdown Report"]
+        N["Supervisor PPT Outline"]
+        O["Optional PPTX"]
+    end
+
+    A --> E
+    B --> E
+    C --> F
+    D --> F
+    E --> H
+    F --> H
+    G --> K
+    G --> L
+    H --> I
+    I --> J
+    J --> K
+    K --> L
+    L --> M
+    M --> N
+    N --> O
+    G -. "trust guard" .-> M
+    G -. "trust guard" .-> N
 ```
 
 ## Example Commands
@@ -115,13 +162,13 @@ Generated research runs should stay outside `examples/demo_outputs/` unless expl
 
 ```text
 research_runs/<topic>/
-├── research_plan.md
-├── candidate_papers.json
-├── scored_papers.json
-├── gap_evidence_matrix.md
-├── ranked_ideas.md
-├── final_report.md
-└── ppt_outline.md
++-- research_plan.md
++-- candidate_papers.json
++-- scored_papers.json
++-- gap_evidence_matrix.md
++-- ranked_ideas.md
++-- final_report.md
++-- ppt_outline.md
 ```
 
 `research_runs/` is ignored by Git by default so user-specific pilot runs are not published accidentally.
@@ -218,7 +265,7 @@ No. It may record code links, but code repository reproducibility inspection is 
 
 No. The adapter MVP is no-key by default. Paid API keys are not required.
 
-## Limitations
+## Trust-By-Design Boundaries
 
 - Controlled workflow skill, not a live literature-search engine.
 - Not a publication-ready literature review generator.

@@ -2,6 +2,7 @@
 
 Start here if you are using `cs-top-conference-research-scout` as a public GitHub skill repository.
 
+- [English README](../README.md) and [Chinese README / 中文说明](../README.zh-CN.md)
 - [GitHub Quickstart](GITHUB_QUICKSTART.md): clone, validate, and run the first prompt.
 - [Usage Guide](USAGE_GUIDE.md): choose offline, adapter-assisted, or one-step workflows.
 - [One-Step Research-to-PPT](ONE_STEP_RESEARCH_TO_PPT.md): topic-to-report-to-PPT-outline usage.
@@ -12,4 +13,3 @@ Start here if you are using `cs-top-conference-research-scout` as a public GitHu
 - [Examples](../examples/): prompt templates for common use cases.
 
 This project is a controlled research-scouting skill, not a live search engine or publication-ready literature review generator.
-

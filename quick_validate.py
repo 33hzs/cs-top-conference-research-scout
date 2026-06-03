@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent
 REQUIRED_FILES = [
     "SKILL.md",
     "README.md",
+    "README.zh-CN.md",
     "LICENSE",
     "SECURITY.md",
     "CONTRIBUTING.md",
@@ -101,6 +102,9 @@ REQUIRED_FILES = [
 REQUIRED_TEXT = {
     "VERSION": ["0.5.0"],
     "README.md": [
+        "[English](README.md) | [简体中文](README.zh-CN.md)",
+        "CS TopConf Research Scout",
+        "From research topics to verified papers",
         "Version](https://img.shields.io/badge/version-v0.5.0",
         "License",
         "Not a live search engine",
@@ -118,7 +122,24 @@ REQUIRED_TEXT = {
         "v0.5.0 release notes",
         "Feature Matrix",
         "Trust Model And Evidence Hygiene",
+        "Input Layer",
+        "Evidence Layer",
+        "Synthesis Layer",
+        "Deliverable Layer",
+        "trust guard",
         "FAQ",
+    ],
+    "README.zh-CN.md": [
+        "CS 顶会科研选题助手",
+        "从研究方向到顶会论文池、Research Gap、Idea 排名与组会 PPT 大纲的一站式 Agent Skill",
+        "一站式",
+        "可信边界",
+        "证据卫生",
+        "工作流图",
+        "功能矩阵",
+        "常见问题",
+        "arXiv-only",
+        "preprint_only",
     ],
     "SKILL.md": [
         "One-Step Research-to-PPT Mode",
@@ -157,12 +178,14 @@ REQUIRED_TEXT = {
         "Do not run these until the final release is explicitly approved",
     ],
     "docs/README.md": [
+        "Chinese README",
         "GitHub Quickstart",
         "One-Step Research-to-PPT",
         "Adapter Policy",
         "not a live search engine",
     ],
     "docs/GITHUB_QUICKSTART.md": [
+        "Chinese README",
         "git clone",
         "Use With Codex",
         "Use With Claude Code",

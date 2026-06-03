@@ -2,6 +2,11 @@
 
 This guide helps a public user clone, validate, and use `cs-top-conference-research-scout` with Codex, Claude Code, Cursor, or another agent that can read `SKILL.md`.
 
+Both an English README and a Chinese README are available:
+
+- [English README](../README.md)
+- [简体中文 README](../README.zh-CN.md)
+
 ## Clone
 
 ```bash
@@ -58,4 +63,3 @@ Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEAR
 - Code reproducibility inspection is not implemented.
 - PPTX generation is optional and not default.
 - Semantic Scholar and OpenAlex adapters are deferred.
-
