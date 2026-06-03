@@ -2,13 +2,13 @@
 
 These Python 3 helper scripts are optional local utilities. They use only the standard library.
 
-The current local development version may remain `v0.3.0-pre` while the final public target is prepared as `v0.5.0`. Scripts are controlled workflow helpers, not a live search engine or publication-grade automation.
+Version `v0.5.0` scripts are controlled workflow helpers, not a live search engine or publication-grade automation.
 
 ## Safety
 
 - No paid APIs
 - Existing scoring/reporting helpers make no network calls
-- Optional v0.3.0-pre adapter scripts may call public no-key source endpoints
+- Optional v0.5.0 adapter scripts may call public no-key source endpoints
 - No uploads
 - No destructive operations
 - No secret-file access
@@ -28,7 +28,7 @@ python scripts/validate_records.py scored_papers.json
 
 ## Optional Adapter Flow
 
-v0.3.0-pre adds optional live-source adapter scripts. They use public no-key sources and preserve provenance. They are not required for the v0.2.0 controlled workflow.
+v0.5.0 includes optional live-source adapter scripts. They use public no-key sources and preserve provenance. They are not required for the v0.2.0 controlled workflow.
 
 ```bash
 python scripts/search_sources.py --source dblp --query "Self-RAG" -o source_results.json

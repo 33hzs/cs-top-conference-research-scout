@@ -1,6 +1,4 @@
-# cs-top-conference-research-scout v0.5.0 Draft Release Notes
-
-This is a draft for a future public `v0.5.0` release. It has not been pushed, tagged, or published.
+# cs-top-conference-research-scout v0.5.0 Release Notes
 
 `cs-top-conference-research-scout` is a controlled Agent Skill workflow for computer science research scouting. It helps users plan source-prioritized searches, preserve paper provenance, screen candidate papers, cluster literature, build evidence-grounded Gap Evidence Matrices, generate and rank feasible research ideas, and produce Markdown research reports and supervisor-meeting PPT outlines.
 
@@ -15,6 +13,7 @@ This release is not a live search engine and not a publication-ready literature 
 - Adapter-to-workflow integration checks.
 - Adapter-aware Markdown report generation.
 - Adapter-aware Markdown PPT outline generation.
+- One-step research-to-PPT workflow guidance for Codex/Claude Code style agents.
 - Concise usage, workflow, and validation guides.
 - Public-facing prompt examples for adapter-assisted, offline, RAG reliability, medical imaging, and report/PPT outline workflows.
 - Local final-release readiness documentation.
@@ -84,4 +83,3 @@ These demos demonstrate workflow behavior and evidence hygiene. They are not pub
 ## Human Verification Requirement
 
 Before academic use, users must manually verify accepted venue status, paper type, source URLs, dataset claims, code links, metrics, and any major research claims against official or trusted sources.
-

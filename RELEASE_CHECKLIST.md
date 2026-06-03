@@ -1,6 +1,6 @@
-# v0.5.0 Local Completion Checklist
+# v0.5.0 Release Checklist
 
-Use this checklist before final local release packaging. The current local version may remain `0.3.0-pre` until final packaging, but the intended public target is `v0.5.0`.
+Use this checklist before publishing `v0.5.0`.
 
 ## Validation
 
@@ -30,8 +30,8 @@ Use this checklist before final local release packaging. The current local versi
 
 ## Repository Files
 
-- [x] README updated for current local status and v0.5.0 final target.
-- [x] README states the final public target is v0.5.0 without claiming v1.0 or publication-grade readiness.
+- [x] README updated for v0.5.0.
+- [x] README states v0.5.0 without claiming v1.0 or publication-grade readiness.
 - [x] SKILL.md is consistent with optional adapter and validation workflow boundaries.
 - [x] SECURITY.md reviewed.
 - [x] LICENSE present.
@@ -42,9 +42,9 @@ Use this checklist before final local release packaging. The current local versi
 - [x] Public-facing prompt examples added under `examples/`.
 - [x] Script documentation updated.
 - [x] Adapter policy and provenance schema reviewed.
-- [x] Draft v0.5.0 release notes present.
+- [x] v0.5.0 release notes present.
 - [x] Final release readiness document present.
-- [x] `VERSION` intentionally remains `0.3.0-pre` until explicit final release approval.
+- [x] `VERSION` is `0.5.0`.
 
 ## Evidence Hygiene
 

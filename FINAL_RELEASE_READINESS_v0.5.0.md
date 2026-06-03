@@ -1,12 +1,12 @@
 # Final Release Readiness: v0.5.0
 
-This document prepares a future `v0.5.0` public release. It does not publish, tag, or push anything by itself.
+This document records the final `v0.5.0` public release preparation checklist. It does not publish, tag, or push anything by itself.
 
 ## Version Decision
 
-Current local `VERSION`: `0.3.0-pre`.
+Current release `VERSION`: `0.5.0`.
 
-Keep `VERSION` unchanged during this local packaging pass because no public release, tag, or GitHub release is being created yet. Update `VERSION` to `0.5.0` only during the explicit final release step after the release notes and validation results are reviewed.
+`VERSION` is set to `0.5.0` only for the explicit final release step after release notes and validation results have been reviewed.
 
 ## Final Validation Commands
 
@@ -73,8 +73,8 @@ On non-Windows shells, replace `findstr` with `grep -Ei`.
 
 ## Release Decision Checklist
 
-- [ ] Decide to update `VERSION` from `0.3.0-pre` to `0.5.0`.
-- [ ] Move `CHANGELOG.md` local unreleased notes into a `0.5.0` section.
+- [x] Update `VERSION` from `0.3.0-pre` to `0.5.0`.
+- [x] Move `CHANGELOG.md` local unreleased notes into a `0.5.0` section.
 - [ ] Review `RELEASE_NOTES_v0.5.0_DRAFT.md`.
 - [ ] Run the full validation suite.
 - [ ] Confirm no demo output drift.
@@ -106,9 +106,8 @@ If the default branch is `main`, push `main` instead of `master`. Do not force-p
 
 ## Rollback Notes If Release Is Delayed
 
-- Leave `VERSION` at `0.3.0-pre` until final approval.
-- Keep `RELEASE_NOTES_v0.5.0_DRAFT.md` as a draft.
+- Revert the release packaging commit if the release is delayed before publishing.
+- Keep `RELEASE_NOTES_v0.5.0_DRAFT.md` as the release notes source until the file is renamed in a later cleanup.
 - Do not move the existing `v0.3.0-pre` tag.
 - Do not publish partial local commits unless the final release strategy changes.
 - If live sources drift, update smoke notes with uncertainty rather than fabricating successful verification.
-

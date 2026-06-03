@@ -1,11 +1,16 @@
 # Changelog
 
-## Local - Unreleased
+## 0.5.0 - 2026-06-03
 
-- Prepared final public-facing documentation and usage examples for the future `v0.5.0` release target without changing the current local version.
+- Added one-step research-to-PPT workflow guidance for Codex, Claude Code, Cursor, and similar agents.
+- Prepared final public-facing documentation and usage examples for `v0.5.0`.
 - Added concise usage, workflow, and validation guides.
 - Added adapter-assisted, offline, RAG reliability, medical imaging, and report/PPT outline prompt examples.
-- Added draft v0.5.0 release notes and final release readiness checklist for later manual release packaging.
+- Added v0.5.0 release notes and final release readiness checklist.
+- Added optional live-source adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv.
+- Added dependency-free schema/provenance validation.
+- Hardened adapter-aware Markdown report generation.
+- Hardened adapter-aware PPT outline generation.
 - Kept `examples/demo_outputs/` unchanged and retained all non-publication-ready demo caveats.
 
 ## 0.3.0-pre - 2026-06-02

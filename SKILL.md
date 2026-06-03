@@ -33,7 +33,7 @@ Ask only the questions needed to proceed:
 
 1. Clarify scope and defaults.
 2. Expand keywords by task, method, dataset, domain, and synonyms.
-3. Search sources in priority order: official proceedings, DBLP, OpenReview, CVF, ACL Anthology, Semantic Scholar, OpenAlex, arXiv, Papers with Code, GitHub, Hugging Face, project/author pages. In v0.3.0-pre, optional adapters exist only for DBLP, ACL Anthology, OpenReview, CVF, and arXiv.
+3. Search sources in priority order: official proceedings, DBLP, OpenReview, CVF, ACL Anthology, Semantic Scholar, OpenAlex, arXiv, Papers with Code, GitHub, Hugging Face, project/author pages. In v0.5.0, optional adapters exist only for DBLP, ACL Anthology, OpenReview, CVF, and arXiv.
 4. Build a candidate pool with provenance for every record.
 5. Verify venue and paper type. Do not treat arXiv-only work as an accepted top-conference paper without independent confirmation.
 6. Normalize records into the candidate table schema.
@@ -47,6 +47,21 @@ Ask only the questions needed to proceed:
 14. Produce the final research report.
 15. Produce an academic PPT outline with action titles, citations, speaker notes, and backup slides.
 16. Optionally generate PPTX after outline approval.
+
+## One-Step Research-to-PPT Mode
+
+Use one-step mode when the user provides a research topic or direction and asks for a full research scout, literature-to-idea workflow, report, or PPT outline in a single request.
+
+- If the user provides topic plus rough scope, proceed without excessive questioning.
+- Ask clarification only for blocking ambiguity, such as no usable topic, impossible venue/time scope, or unclear output safety constraints.
+- Use defaults when details are missing: recent 5 years, default top-CS venue scope, 30-50 candidate papers when feasible, at least 10 core papers when enough verified and relevant papers exist, arXiv supplementary only, and Markdown report plus supervisor-meeting PPT outline.
+- If fewer than 10 verified highly relevant papers exist, report the shortage and use verified direct plus adjacent/foundational papers instead of fabricating papers.
+- Preserve source provenance, paper type, acceptance verification status, verified fields, uncertain fields, and notes.
+- Do not fabricate papers, links, datasets, metrics, GitHub repositories, code availability, or results.
+- Keep arXiv-only records as `preprint_only` or supplementary evidence unless accepted status is independently verified.
+- Generate 3-5 ranked research ideas when the evidence supports them; produce fewer strong ideas when the evidence is thin.
+- Produce PPTX only when PPTX-capable tooling exists and the user explicitly requests or approves PPTX generation.
+- Treat the output as controlled research scouting, not a publication-ready literature review.
 
 ## Required Factuality Rules
 
@@ -140,7 +155,7 @@ Use `scripts/` only for local structured inputs that the user has provided or ap
 
 ## Script Use
 
-Scripts are optional helpers. They use Python 3 standard library only. Existing v0.2.0 scripts operate on local JSON/CSV/Markdown files. v0.3.0-pre adds optional no-key adapter scripts for public source lookup. Scripts do not call paid APIs, upload data, delete inputs, or read secrets.
+Scripts are optional helpers. They use Python 3 standard library only. Existing v0.2.0 scripts operate on local JSON/CSV/Markdown files. v0.5.0 includes optional no-key adapter scripts for public source lookup. Scripts do not call paid APIs, upload data, delete inputs, or read secrets.
 
 Typical local workflow:
 

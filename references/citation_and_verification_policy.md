@@ -10,10 +10,10 @@
 - If code or project pages are found, verify that they correspond to the paper, not merely a similarly named project.
 - Mark GitHub/code links as `unverified` until the repository title/authors/paper link, README citation, release, or official project page confirms the match.
 - Mark citation counts as date-stamped and weak.
-- v0.3.0-pre adapters preserve provenance but do not replace human verification.
+- v0.5.0 adapters preserve provenance but do not replace human verification.
 - DBLP adapter output is bibliographic metadata verification, not code or full paper-content verification.
 - arXiv adapter output is always preprint-only or supplementary.
-- Semantic Scholar/OpenAlex are not implemented in v0.3.0-pre and must not be used as acceptance-verification sources.
+- Semantic Scholar/OpenAlex are not implemented in v0.5.0 and must not be used as acceptance-verification sources.
 
 ## Minimum Paper Provenance
 

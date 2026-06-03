@@ -12,6 +12,7 @@ build/
 *.egg-info/
 outputs/
 tmp/
+research_runs/
 *.pptx
 *.pdf
 *.key

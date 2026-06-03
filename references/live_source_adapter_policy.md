@@ -1,6 +1,6 @@
 # Live Source Adapter Policy
 
-v0.3.0-pre adds optional no-key adapters for DBLP, ACL Anthology, OpenReview, CVF, and arXiv. The planned final public target is v0.5.0, but the adapter trust boundaries remain the same.
+v0.5.0 includes optional no-key adapters for DBLP, ACL Anthology, OpenReview, CVF, and arXiv.
 
 Adapters are provenance helpers. They do not replace human verification, full paper reading, or source judgment.
 

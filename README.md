@@ -2,7 +2,7 @@
 
 `cs-top-conference-research-scout` is a reusable Agent Skill for computer science research scouting. It helps an AI research agent search top-tier CS conference literature, verify paper status, screen and cluster papers, identify evidence-grounded research gaps, generate feasible research ideas, rank those ideas, and draft a clear academic presentation outline.
 
-Version `0.3.0-pre` is the current local development version. The planned final public target is `v0.5.0`, a mature controlled workflow release that preserves the same evidence-hygiene boundaries. The repository provides workflow rules, rubrics, templates, tests, local helper scripts, two controlled real demo outputs with audits, and an optional minimal live-source adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv. It is not a live search engine and does not provide publication-grade automation.
+Version `0.5.0` is a mature controlled workflow release that preserves conservative evidence-hygiene boundaries. The repository provides workflow rules, rubrics, templates, tests, local helper scripts, two controlled real demo outputs with audits, one-step research-to-PPT guidance, and an optional minimal live-source adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv. It is not a live search engine and does not provide publication-grade automation.
 
 All generated research outputs require human verification against official or trusted sources before being used in a thesis proposal, manuscript, presentation, or supervisor decision. This skill is not a publication-ready literature review generator.
 
@@ -30,11 +30,9 @@ The repository is designed for Claude Code, Codex, Cursor, and other agents that
 - Academic PPT outline with speaker notes
 - Optional PPTX plan when a PPTX-capable tool is available
 
-## v0.3.0 Pre-Release Status
+## v0.5.0 Release Status
 
-This pre-release is suitable for controlled research-scouting demos, source-verification experiments, and agent workflow testing. It is not v1.0-ready.
-
-The local completion roadmap targets a future `v0.5.0` release. Until final packaging, `VERSION` may remain `0.3.0-pre`; do not interpret this as v1.0 readiness or publication-grade automation.
+This release is suitable for controlled research-scouting demos, source-verification experiments, one-step research-to-PPT workflows, and agent workflow testing. It is not v1.0-ready and does not provide publication-grade automation.
 
 What works:
 
@@ -55,6 +53,7 @@ What works:
 - Local dependency-free schema/provenance validation for adapter and workflow outputs
 - Adapter-aware Markdown report generation that summarizes provenance without raw source dumps
 - Adapter-aware PPT outline generation with evidence-hygiene summaries and cautious paper labels
+- One-step research-to-PPT workflow guidance for Codex, Claude Code, Cursor, and similar agents
 
 What does not work yet:
 
@@ -76,14 +75,27 @@ Both demos are marked **keep after revision** after audit. They demonstrate work
 ## Documentation
 
 - [Usage guide](docs/USAGE_GUIDE.md)
+- [One-step research-to-PPT workflow](docs/ONE_STEP_RESEARCH_TO_PPT.md)
 - [Workflow overview](docs/WORKFLOW_OVERVIEW.md)
 - [Validation guide](docs/VALIDATION_GUIDE.md)
-- [Draft v0.5.0 release notes](RELEASE_NOTES_v0.5.0_DRAFT.md)
+- [v0.5.0 release notes](RELEASE_NOTES_v0.5.0_DRAFT.md)
 - [Final v0.5.0 release readiness checklist](FINAL_RELEASE_READINESS_v0.5.0.md)
+
+## One-Step Use With Codex / Claude Code
+
+Copyable prompt:
+
+```text
+Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS]. Find candidate papers, select at least 10 core papers if enough verified papers exist, build a gap evidence matrix, rank research ideas, and generate a supervisor-meeting PPT outline. Generate PPTX only if supported. Preserve provenance and uncertainty.
+```
+
+Minimum input is a research topic or direction. Add keywords, venue scope, time window, paper-type rules, arXiv policy, PPTX preference, and compute constraints when they matter.
+
+If fewer than 10 verified highly relevant papers exist, the skill should report the shortage and use verified direct plus adjacent/foundational papers rather than fabricating papers.
 
 ## Optional Live-Source Adapter MVP
 
-v0.3.0-pre adds optional adapter scripts:
+v0.5.0 includes optional adapter scripts:
 
 ```bash
 python scripts/search_sources.py --source dblp --query "Self-RAG" -o results.json
@@ -101,7 +113,7 @@ Trust rules:
 - CVF verifies CVPR/ICCV/ECCV accepted main proceedings pages only when page context is clear.
 - arXiv verifies preprint metadata only and can never verify accepted conference status.
 
-Semantic Scholar and OpenAlex are deferred to a later release and must not be used as acceptance-verification sources in v0.3.0-pre.
+Semantic Scholar and OpenAlex are deferred to a later release and must not be used as acceptance-verification sources in v0.5.0.
 
 Small adapter-assisted smoke tests are recorded in `tests/adapter_live_smoke/` and `tests/adapter_workflow_integration/`. They check known-paper behavior and adapter-to-workflow compatibility, including an arXiv-only preprint case. These are sanity checks only: fixture-based tests remain the default reproducible validation path, and live adapter outputs remain provenance helpers rather than publication-grade verification. The controlled demo outputs under `examples/demo_outputs/` were not modified by these adapter smoke tests.
 
@@ -154,6 +166,7 @@ Additional public-facing examples:
 - [Medical image classification with adapter help](examples/medical_image_classification_adapter_prompt.md)
 - [Report and PPT outline from existing records](examples/report_and_ppt_outline_prompt.md)
 - [No-adapter offline workflow](examples/no_adapter_offline_workflow_prompt.md)
+- [One-step research-to-PPT](examples/one_step_research_to_ppt_prompt.md)
 
 ## Default Venue Scope
 
@@ -170,7 +183,7 @@ The default output is a Markdown research report plus a PPT outline. PPTX genera
 
 ## Limitations
 
-- v0.3.0-pre is a controlled workflow repository with optional adapters, not a live literature-search engine.
+- v0.5.0 is a controlled workflow repository with optional adapters, not a live literature-search engine.
 - Adapter outputs are aids for provenance and verification, not a substitute for human review.
 - API keys are not required.
 - Semantic Scholar and OpenAlex adapters are deferred.
@@ -216,4 +229,4 @@ License audit notes:
 
 ## Repository Status
 
-GitHub pre-release files are included: `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `RELEASE_CHECKLIST.md`, `VERSION`, `.gitignore`, tests, examples, templates, adapters, and helper scripts. The repository is ready for controlled `v0.3.0-pre` review, not v1.0 publication claims.
+GitHub release files are included: `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `RELEASE_CHECKLIST.md`, `VERSION`, `.gitignore`, tests, examples, templates, adapters, and helper scripts. The repository is ready for controlled `v0.5.0` release, not v1.0 publication claims.

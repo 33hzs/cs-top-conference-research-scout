@@ -35,8 +35,8 @@ Every record should keep: source name, source URL, retrieval date, official URL,
 
 API keys are optional. Do not require paid keys. If APIs are unavailable, use browser search, official pages, public proceedings, and manual search instructions.
 
-## v0.3.0-pre Adapter Scope
+## v0.5.0 Adapter Scope
 
 Implemented optional adapters: DBLP, ACL Anthology, OpenReview, CVF, and arXiv.
 
-Deferred adapters: Semantic Scholar and OpenAlex. They remain enrichment-only future roadmap items and must not be used as acceptance verification in v0.3.0-pre.
+Deferred adapters: Semantic Scholar and OpenAlex. They remain enrichment-only future roadmap items and must not be used as acceptance verification in v0.5.0.
