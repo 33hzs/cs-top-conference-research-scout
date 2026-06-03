@@ -1,0 +1,12 @@
+[
+  {
+    "gap_id": "G1",
+    "gap_title": "Reliability evaluation remains inconsistent across RAG settings",
+    "gap_type": "evaluation metric gap",
+    "support_count": 3,
+    "evidence_backed": true,
+    "gap_priority_score": 82,
+    "confidence_score": 0.72,
+    "risk_level": "medium"
+  }
+]

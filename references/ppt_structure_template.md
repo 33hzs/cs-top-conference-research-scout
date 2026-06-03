@@ -9,7 +9,7 @@ Default style: supervisor meeting, research idea pitch, literature review, white
 1. Title / research topic
 2. One-slide executive summary
 3. Motivation: why this topic matters
-4. Search scope and source strategy
+4. Search scope, source strategy, and evidence hygiene
 5. Literature taxonomy
 6. Core paper clusters
 7. Representative top papers
@@ -30,9 +30,23 @@ Default style: supervisor meeting, research idea pitch, literature review, white
 - Dataset and benchmark summary
 - GitHub/code availability table
 - Extended references
+- Source/provenance caution notes when adapter-enriched records were used
 
 ## Organization Rule
 
 Default to cluster-by-cluster and gap-by-gap organization. Use one-paper-per-slide only when core paper count is small or the user requests it.
 
 Main slides should be cluster-driven, gap-driven, and idea-driven. Put detailed paper-by-paper cards in backup slides unless a specific paper deserves a main-slide deep dive.
+
+## Adapter-Aware Evidence Hygiene
+
+When the outline uses adapter-enriched scored papers, include a concise evidence-hygiene summary instead of raw provenance dumps:
+
+- Count verified, partially verified, uncertain, metadata-only, and preprint-only records.
+- Count paper types such as main, Findings, demo, workshop, benchmark/system, metadata-only, and preprint when present.
+- Visibly label arXiv/preprint-only records as supplementary rather than accepted conference evidence.
+- Visibly label DBLP metadata-only or partially verified records as cautious bibliographic evidence.
+- Keep ACL Findings/demo/workshop/non-main records separate from main-conference evidence.
+- Keep uncertain records uncertain.
+
+This is a presentation aid. It does not replace source verification, PDF reading, or human review.

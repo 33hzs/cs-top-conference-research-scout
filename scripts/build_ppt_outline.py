@@ -30,6 +30,69 @@ def top_papers(papers: list[dict], limit: int = 5) -> list[dict]:
     return sorted(papers, key=lambda r: float(r.get("screening_score") or 0), reverse=True)[:limit]
 
 
+def paper_type_group(row: dict) -> str:
+    text = val(row, "paper_type", "Paper type", default="uncertain").lower()
+    if "findings" in text:
+        return "findings"
+    if "demo" in text:
+        return "demo"
+    if "workshop" in text:
+        return "workshop"
+    if "preprint" in text or "arxiv" in text:
+        return "preprint"
+    if "metadata" in text:
+        return "metadata-only"
+    if "benchmark" in text or "dataset" in text:
+        return "benchmark/dataset"
+    if "system" in text or "tool" in text:
+        return "system/tool"
+    if "main" in text or "conference" in text:
+        return "main"
+    return "uncertain"
+
+
+def caution_label(row: dict) -> str:
+    status = val(row, "acceptance_verification_status", "verification_status", default="").lower()
+    ptype = paper_type_group(row)
+    if status == "preprint_only" or ptype == "preprint":
+        return "preprint-only"
+    if status == "partially_verified" and ptype in {"metadata-only", "benchmark/dataset", "uncertain"}:
+        return "metadata/partial"
+    if ptype in {"findings", "demo", "workshop"}:
+        return f"non-main {ptype}"
+    if status in {"uncertain", "unverified", ""}:
+        return "uncertain"
+    return ""
+
+
+def provenance_sources(row: dict) -> str:
+    entries = row.get("source_records") or row.get("provenance") or []
+    if not isinstance(entries, list):
+        return "no provenance"
+    parts = []
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        source = val(entry, "source_name", default="?")
+        trust = val(entry, "source_trust_level", default="")
+        label = f"{source}/{trust}" if trust else source
+        if label not in parts:
+            parts.append(label)
+    return ", ".join(parts[:3]) if parts else "no provenance"
+
+
+def summarize_evidence_hygiene(papers: list[dict]) -> str:
+    if not papers:
+        return "No paper records supplied yet; add verified candidate table before presenting evidence claims."
+    statuses = Counter(val(p, "acceptance_verification_status", "verification_status", default="uncertain") or "uncertain" for p in papers)
+    types = Counter(paper_type_group(p) for p in papers)
+    provenance_missing = sum(1 for p in papers if not (p.get("source_records") or p.get("provenance")))
+    status_text = ", ".join(f"{k}={v}" for k, v in sorted(statuses.items()))
+    type_text = ", ".join(f"{k}={v}" for k, v in sorted(types.items()))
+    missing = f"; missing provenance={provenance_missing}" if provenance_missing else ""
+    return f"Verification: {status_text}. Paper types: {type_text}{missing}. Treat preprints, metadata-only, Findings/demo/workshop, and uncertain records cautiously."
+
+
 def summarize_clusters(papers: list[dict]) -> str:
     if not papers:
         return "Use the paper cluster matrix once scored papers are available."
@@ -48,7 +111,9 @@ def summarize_candidate_ranking(papers: list[dict]) -> str:
         return "Show candidate ranking after paper scoring."
     items = []
     for paper in top_papers(papers, 5):
-        items.append(f"{val(paper, 'paper_id', 'Paper ID', default='?')} {val(paper, 'title', 'Title', default='untitled')} ({val(paper, 'screening_score', 'Screening score', default='?')})")
+        caution = caution_label(paper)
+        suffix = f", {caution}" if caution else ""
+        items.append(f"{val(paper, 'paper_id', 'Paper ID', default='?')} {val(paper, 'title', 'Title', default='untitled')} ({val(paper, 'screening_score', 'Screening score', default='?')}; {val(paper, 'acceptance_verification_status', 'verification_status', default='uncertain')}{suffix})")
     return "; ".join(items)
 
 
@@ -73,16 +138,41 @@ def summarize_gaps(gaps: list[dict]) -> str:
     return "; ".join(items)
 
 
-def build(ideas: list[dict], papers: list[dict] | None = None, gaps: list[dict] | None = None) -> str:
+def summarize_ideas(ideas: list[dict]) -> list[dict]:
+    placeholders = [
+        {"title": "Placeholder idea 1: derive from strongest evidence-backed gap", "overall_score": "TBD"},
+        {"title": "Placeholder idea 2: compare against feasible baselines", "overall_score": "TBD"},
+        {"title": "Placeholder idea 3: define only after gap evidence is verified", "overall_score": "TBD"},
+    ]
+    output = list(ideas[:3])
+    while len(output) < 3:
+        output.append(placeholders[len(output)])
+    return output
+
+
+def backup_paper_cards(papers: list[dict]) -> list[str]:
+    lines = []
+    for paper in top_papers(papers, 8):
+        pid = val(paper, "paper_id", "Paper ID", default="?")
+        title = val(paper, "title", "Title", default="untitled")
+        status = val(paper, "acceptance_verification_status", "verification_status", default="uncertain")
+        ptype = val(paper, "paper_type", "Paper type", default="uncertain")
+        caution = caution_label(paper) or "none"
+        sources = provenance_sources(paper)
+        lines.append(f"- {pid}: {title}; status={status}; type={ptype}; caution={caution}; sources={sources}")
+    return lines
+
+
+def build(ideas: list[dict], papers: list[dict] | None = None, gaps: list[dict] | None = None, include_evidence_hygiene: bool = True) -> str:
     papers = papers or []
     gaps = gaps or []
-    top = ideas[:3]
+    top = summarize_ideas(ideas)
     lines = ["# Research Scout PPT Outline", "", "| Slide | Action title | Exhibit | Speaker notes |", "|---:|---|---|---|"]
     base = [
         ("1", "This project scouts a focused CS research direction", "Title slide", "State topic, scope, and meeting goal."),
         ("2", "The strongest opportunity is selected from verified literature gaps", "Executive summary", "Name top recommendation and evidence basis."),
         ("3", "The topic matters because current systems still leave measurable gaps", "Motivation", "Connect task importance to datasets, users, or deployment."),
-        ("4", "The search prioritizes official top-conference sources over secondary claims", "Source strategy table", "Mention arXiv is supplementary unless accepted venue is verified."),
+        ("4", "The search prioritizes official top-conference sources over secondary claims", "Source strategy and evidence hygiene table", summarize_evidence_hygiene(papers) if include_evidence_hygiene else "Mention arXiv is supplementary unless accepted venue is verified."),
         ("5", "The literature clusters by task, method, dataset, and limitation type", "Taxonomy matrix", "Explain clusters rather than one paper at a time."),
         ("6", "Core paper clusters reveal recurring technical and evaluation patterns", "Cluster matrix", summarize_clusters(papers)),
         ("7", "Representative papers define the current frontier", "Top paper table", summarize_candidate_ranking(papers)),
@@ -98,7 +188,7 @@ def build(ideas: list[dict], papers: list[dict] | None = None, gaps: list[dict] 
     lines += [
         "| 13 | Comparing ideas shows the recommended path has the best evidence-feasibility tradeoff | Idea ranking table | Explain why weaker ideas are deferred. |",
         "| 14 | The first experiment should validate the core hypothesis before scaling | MVE timeline | Define 1-week, 1-month, and 3-month plan. |",
-        "| 15 | The next step is a small reproducible experiment with explicit kill criteria | Risks and references | End with next actions and citations. |",
+        "| 15 | The next step is a small reproducible experiment with explicit kill criteria | Risks, evidence cautions, and references | End with next actions, citations, and remaining verification work. |",
         "",
         "## Backup Slides",
         "",
@@ -109,6 +199,9 @@ def build(ideas: list[dict], papers: list[dict] | None = None, gaps: list[dict] 
         "- Code availability table",
         "- Extended references",
     ]
+    if papers:
+        lines += ["", "## Backup Paper Card Suggestions", ""]
+        lines.extend(backup_paper_cards(papers))
     return "\n".join(lines) + "\n"
 
 
@@ -121,15 +214,16 @@ def main() -> int:
     parser.add_argument("--papers", help="Optional scored papers JSON/CSV/Markdown input.")
     parser.add_argument("--gaps", help="Optional scored gaps JSON/CSV/Markdown input.")
     parser.add_argument("--ideas", help="Ranked ideas JSON/CSV/Markdown input.")
+    parser.add_argument("--include-evidence-hygiene-slide", action="store_true", help="Force evidence hygiene summary even when paper records are sparse.")
     parser.add_argument("-o", "--output", default="slides_outline.md")
     args = parser.parse_args()
     ideas_path = args.ideas or args.input
-    if not ideas_path:
-        raise ValueError("Provide ranked ideas as positional input or with --ideas")
-    ideas = read_records(ideas_path)
+    if not ideas_path and not args.papers:
+        raise ValueError("Provide ranked ideas as positional input/--ideas or provide --papers for a paper-driven outline")
+    ideas = read_records(ideas_path) if ideas_path else []
     papers = read_records(args.papers) if args.papers else []
     gaps = read_records(args.gaps) if args.gaps else []
-    text = build(ideas, papers=papers, gaps=gaps)
+    text = build(ideas, papers=papers, gaps=gaps, include_evidence_hygiene=bool(papers) or args.include_evidence_hygiene_slide)
     Path(args.output).write_text(text, encoding="utf-8")
     print(f"Wrote PPT outline to {args.output}")
     return 0

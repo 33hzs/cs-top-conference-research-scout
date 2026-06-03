@@ -1,0 +1,121 @@
+[
+  {
+    "paper_id": "PPT-ACL",
+    "title": "Synthetic Verified ACL Main Paper",
+    "year": "2024",
+    "venue": "ACL",
+    "paper_type": "main conference",
+    "acceptance_verification_status": "verified",
+    "screening_score": 78.5,
+    "category": "Strong Candidate",
+    "task": "RAG evaluation",
+    "method_family": "evaluation framework",
+    "source_records": [
+      {
+        "source_name": "acl",
+        "source_url": "https://aclanthology.org/2024.acl-long.1/",
+        "retrieved_at": "2026-06-02T00:00:00Z",
+        "source_trust_level": "official_proceedings",
+        "fields_verified": ["title", "year", "venue", "paper_type"],
+        "fields_uncertain": ["code"],
+        "notes": "Synthetic fixture provenance."
+      }
+    ]
+  },
+  {
+    "paper_id": "PPT-FINDINGS",
+    "title": "Synthetic ACL Findings Paper",
+    "year": "2024",
+    "venue": "NAACL",
+    "paper_type": "findings",
+    "acceptance_verification_status": "partially_verified",
+    "screening_score": 49.8,
+    "category": "Excluded",
+    "task": "model compression",
+    "method_family": "pruning",
+    "uncertain_fields": ["main_conference_status", "code"],
+    "source_records": [
+      {
+        "source_name": "acl",
+        "source_url": "https://aclanthology.org/2024.findings-naacl.1/",
+        "retrieved_at": "2026-06-02T00:00:00Z",
+        "source_trust_level": "official_proceedings",
+        "fields_verified": ["title", "year", "venue", "paper_type"],
+        "fields_uncertain": ["main_conference_status", "code"],
+        "notes": "Synthetic fixture provenance."
+      }
+    ]
+  },
+  {
+    "paper_id": "PPT-DBLP",
+    "title": "Synthetic DBLP Metadata Paper",
+    "year": "2021",
+    "venue": "NeurIPS Datasets and Benchmarks",
+    "paper_type": "metadata",
+    "acceptance_verification_status": "partially_verified",
+    "screening_score": 62.5,
+    "category": "Peripheral",
+    "task": "benchmarking",
+    "method_family": "dataset/benchmark",
+    "uncertain_fields": ["paper_type", "acceptance_status", "code"],
+    "source_records": [
+      {
+        "source_name": "dblp",
+        "source_url": "https://dblp.org/rec/conf/nips/Synthetic21",
+        "retrieved_at": "2026-06-02T00:00:00Z",
+        "source_trust_level": "trusted_metadata",
+        "fields_verified": ["title", "year", "venue", "dblp_url"],
+        "fields_uncertain": ["paper_type", "acceptance_status"],
+        "notes": "Synthetic fixture provenance."
+      }
+    ]
+  },
+  {
+    "paper_id": "PPT-ARXIV",
+    "title": "Synthetic arXiv Preprint",
+    "year": "2023",
+    "venue": "arXiv",
+    "paper_type": "preprint",
+    "acceptance_verification_status": "preprint_only",
+    "screening_score": 49.2,
+    "category": "Peripheral",
+    "task": "survey",
+    "method_family": "background",
+    "uncertain_fields": ["accepted_status", "venue", "paper_type"],
+    "source_records": [
+      {
+        "source_name": "arxiv",
+        "source_url": "https://arxiv.org/abs/2301.00001",
+        "retrieved_at": "2026-06-02T00:00:00Z",
+        "source_trust_level": "preprint_only",
+        "fields_verified": ["title", "authors", "arxiv_url"],
+        "fields_uncertain": ["accepted_status", "venue"],
+        "notes": "Synthetic fixture provenance."
+      }
+    ]
+  },
+  {
+    "paper_id": "PPT-UNCERTAIN",
+    "title": "Synthetic Uncertain Record",
+    "year": "2025",
+    "venue": "Unknown",
+    "paper_type": "uncertain",
+    "acceptance_verification_status": "uncertain",
+    "screening_score": 42.0,
+    "category": "Excluded",
+    "task": "RAG evaluation",
+    "method_family": "uncertain",
+    "uncertain_fields": ["venue", "paper_type", "accepted_status"],
+    "source_records": [
+      {
+        "source_name": "openreview",
+        "source_url": "https://openreview.net/forum?id=synthetic",
+        "retrieved_at": "2026-06-02T00:00:00Z",
+        "source_trust_level": "official_review_platform",
+        "fields_verified": ["title"],
+        "fields_uncertain": ["venue", "paper_type", "accepted_status"],
+        "notes": "Synthetic fixture provenance."
+      }
+    ]
+  }
+]
