@@ -62,6 +62,22 @@ Expected one-step outputs:
 - supervisor-meeting PPT outline;
 - PPTX only if explicitly requested and PPTX-capable tooling is available.
 
+## Learning Digest Mode
+
+Research Scout Mode finds gaps and research ideas. Paper-Centric Learning Digest Mode helps users learn a direction paper by paper.
+
+Use Learning Digest Mode when you want to build methodology sense and figure-design sense:
+
+- paper-by-paper method cards;
+- methodology and main figure analysis;
+- method taxonomy table;
+- paper-to-gap matrix;
+- Gap Evidence Matrix;
+- ranked ideas with supporting paper names and links;
+- learning-oriented Markdown notes or PPT outline.
+
+Main figure analysis requires official PDF, official paper page, or user-provided figure inspection. If the full paper or figure was not read, the digest should mark that field as `not inspected`.
+
 ## Workflow
 
 ```mermaid
@@ -210,6 +226,7 @@ research_runs/<topic>/
 - [GitHub quickstart](docs/GITHUB_QUICKSTART.md)
 - [Usage guide](docs/USAGE_GUIDE.md)
 - [One-step research-to-PPT workflow](docs/ONE_STEP_RESEARCH_TO_PPT.md)
+- [Paper-centric learning digest mode](docs/PAPER_LEARNING_DIGEST_MODE.md)
 - [Workflow overview](docs/WORKFLOW_OVERVIEW.md)
 - [Validation guide](docs/VALIDATION_GUIDE.md)
 - [v0.5.0 release notes](RELEASE_NOTES_v0.5.0_DRAFT.md)
@@ -218,6 +235,7 @@ research_runs/<topic>/
 ## Examples
 
 - [One-step research-to-PPT](examples/one_step_research_to_ppt_prompt.md)
+- [Paper-centric learning digest](examples/paper_learning_digest_prompt.md)
 - [Adapter-assisted literature scout](examples/adapter_assisted_literature_scout_prompt.md)
 - [Verified RAG reliability scout](examples/verified_rag_reliability_scout_prompt.md)
 - [Medical image classification with adapter help](examples/medical_image_classification_adapter_prompt.md)

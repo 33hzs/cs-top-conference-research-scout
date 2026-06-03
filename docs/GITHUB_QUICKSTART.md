@@ -42,6 +42,12 @@ Use cs-top-conference-research-scout from this repository. Start from SKILL.md, 
 Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS]. Find candidate papers, select at least 10 core papers if enough verified papers exist, build paper clusters, build a Gap Evidence Matrix, rank research ideas, produce a final Markdown report, and generate a supervisor-meeting PPT outline. Preserve provenance and uncertainty.
 ```
 
+## Learning Digest Prompt
+
+```text
+Use cs-top-conference-research-scout in Paper-Centric Learning Digest Mode for [TOPIC]. For each core paper, summarize methodology, main figure design, experiments, limitations, reusable ideas, and related gaps. Produce paper method cards, a method taxonomy table, paper-to-gap matrix, Gap Evidence Matrix, ranked ideas with paper names and links, and a learning-oriented PPT outline.
+```
+
 ## Expected Output
 
 - research plan and assumptions;

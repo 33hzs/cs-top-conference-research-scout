@@ -63,6 +63,20 @@ Use one-step mode when the user provides a research topic or direction and asks 
 - Produce PPTX only when PPTX-capable tooling exists and the user explicitly requests or approves PPTX generation.
 - Treat the output as controlled research scouting, not a publication-ready literature review.
 
+## Paper-Centric Learning Digest Mode
+
+Use this mode when the user asks to learn, study, summarize, or teach a research direction rather than only find gaps or generate project ideas.
+
+- Prefer paper-by-paper organization before cluster-level synthesis.
+- For each core paper, summarize title, link, venue/year, problem, method in 1-2 sentences, methodology, main figure design, innovation, experiments, limitations, reusable ideas, and related gaps.
+- Main figure analysis must be based on the official PDF, official paper page, or user-provided figure. If not inspected, mark the figure field as `not inspected`.
+- Methodology analysis should distinguish verified paper content from inferred interpretation.
+- Output both paper-centric and gap-centric views: paper method cards, main figure analysis cards, method taxonomy table, paper-to-gap matrix, and Gap Evidence Matrix.
+- Ranked ideas must include supporting paper names and links.
+- PPT output should be learning-oriented, not supervisor-pitch-only: teach method families, figure designs, paper differences, gaps, and idea inspiration.
+- PDF or Markdown notes can be used for deeper reading notes when the user requests learning material.
+- Do not claim publication-grade correctness or invent figure details, method details, experiments, links, datasets, or results.
+
 ## Required Factuality Rules
 
 - Do not fabricate papers, authors, venues, acceptance status, citations, metrics, links, GitHub repositories, datasets, or experimental results.
@@ -142,6 +156,10 @@ Use templates when producing matching artifacts:
 
 - `templates/candidate_paper_table.md`: candidate pool and screening table.
 - `templates/paper_card.md`: Layer 2/3 core paper notes.
+- `templates/paper_method_card.md`: paper-by-paper methodology learning notes.
+- `templates/main_figure_analysis_card.md`: main figure or method diagram analysis.
+- `templates/method_taxonomy_table.md`: method-family taxonomy for learning-oriented synthesis.
+- `templates/paper_to_gap_matrix.md`: paper-centric mapping from papers to gaps and idea seeds.
 - `templates/paper_cluster_matrix.md`: cluster-driven synthesis.
 - `templates/gap_evidence_matrix.md`: evidence-backed gap analysis.
 - `templates/idea_seed_table.md`: paper-level idea seeds.

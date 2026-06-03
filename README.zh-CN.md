@@ -31,6 +31,23 @@ Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEAR
 
 如果只知道研究方向，也可以只提供 topic。Skill 会默认使用最近 5 年、默认 CS 顶会范围、30-50 篇候选论文目标、能核验时至少 10 篇核心论文、Markdown 报告和组会 PPT 大纲。
 
+## Paper-Centric Learning Digest Mode
+
+Research Scout Mode 更偏向找 gap 和 idea；Paper-Centric Learning Digest Mode 更偏向“学懂一个方向”。
+
+适合想训练 methodology sense 和 figure-design sense 的用户：
+
+- 逐篇论文方法卡片；
+- 每篇论文 methodology 总结；
+- main figure / method diagram 分析；
+- method taxonomy table；
+- paper-to-gap matrix；
+- Gap Evidence Matrix；
+- 带论文名称和链接的 idea inspiration；
+- 学习型 Markdown 笔记或 PPT 大纲。
+
+主图分析必须基于官方 PDF、官方论文页或用户提供的图。如果没有实际阅读 PDF 或主图，应明确标注 `not inspected`。
+
 ## Codex / Claude Code 使用方式
 
 Codex 示例：
@@ -218,4 +235,3 @@ Use cs-top-conference-research-scout in one-step research-to-PPT mode for lightw
 ## 许可证
 
 Apache-2.0。项目内容为重新编写，仅在工作流设计层面参考了现有 scientific agent skills 和 academic presentation skill 的高层思路，没有复制大段文本、代码或模板。
-
