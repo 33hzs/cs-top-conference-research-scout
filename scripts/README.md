@@ -55,6 +55,17 @@ python scripts/validate_records.py tests/adapter_workflow_integration/adapter_wo
 
 Use `--strict` to make missing provenance/schema fields fail, and `--allow-partial` when a strict workflow intentionally accepts labeled partial records. Validation is not publication-grade correctness; human verification against official sources is still required.
 
+## Adapter-Aware Report Generation
+
+`export_markdown_report.py` summarizes adapter provenance by default. It shows acceptance status, paper type, score/category, verified fields, uncertain fields, source links, notes, warnings, and cautious labels for preprints, metadata-only records, and non-main paper types.
+
+```bash
+python scripts/export_markdown_report.py --papers tests/adapter_workflow_integration/adapter_workflow_scored_papers.json -o report.md
+python scripts/export_markdown_report.py --papers tests/adapter_workflow_integration/adapter_workflow_scored_papers.json --verbose-provenance -o report_verbose.md
+```
+
+The default report summarizes source records instead of dumping raw provenance. Use `--verbose-provenance` only for debugging or audit notes. Report generation does not prove publication-grade correctness.
+
 ## Help
 
 Every executable script supports `--help`.

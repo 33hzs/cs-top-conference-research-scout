@@ -51,6 +51,7 @@ What works:
 - Small adapter-assisted live smoke sanity check under `tests/adapter_live_smoke/`
 - Small adapter-to-workflow integration sanity check under `tests/adapter_workflow_integration/`
 - Local dependency-free schema/provenance validation for adapter and workflow outputs
+- Adapter-aware Markdown report generation that summarizes provenance without raw source dumps
 
 What does not work yet:
 
@@ -94,6 +95,8 @@ Semantic Scholar and OpenAlex are deferred to a later release and must not be us
 Small adapter-assisted smoke tests are recorded in `tests/adapter_live_smoke/` and `tests/adapter_workflow_integration/`. They check known-paper behavior and adapter-to-workflow compatibility, including an arXiv-only preprint case. These are sanity checks only: fixture-based tests remain the default reproducible validation path, and live adapter outputs remain provenance helpers rather than publication-grade verification. The controlled demo outputs under `examples/demo_outputs/` were not modified by these adapter smoke tests.
 
 Schema/provenance validation is available with `scripts/validate_records.py`. It is local and dependency-free, allows partial or uncertain records when they are labeled, and catches provenance drift across verify, enrich, score, and report workflows. Passing validation does not prove publication-grade correctness; human verification against official sources is still required.
+
+Markdown report generation with `scripts/export_markdown_report.py` can summarize adapter provenance, verified fields, uncertain fields, source links, and status cautions. arXiv/preprint-only, DBLP metadata-only, and non-main records remain visibly cautious. This reporting layer supports review; it does not replace full source verification or paper reading.
 
 ## Installation
 

@@ -48,6 +48,10 @@ REQUIRED_FILES = [
     "tests/record_validation_test_plan.md",
     "tests/record_validation_smoke_test.md",
     "tests/run_record_validation_tests.py",
+    "tests/report_generation_hardening/README.md",
+    "tests/report_generation_hardening/report_generation_input.json",
+    "tests/report_generation_hardening/report_generation_output.md",
+    "tests/report_generation_hardening/report_generation_expected_checks.md",
     "tests/adapter_live_smoke/adapter_live_smoke_report.md",
     "tests/adapter_workflow_integration/README.md",
     "tests/adapter_workflow_integration/adapter_workflow_report.md",
@@ -84,6 +88,7 @@ REQUIRED_TEXT = {
         "Semantic Scholar and OpenAlex are deferred",
         "adapter_workflow_integration",
         "schema/provenance validation",
+        "report generation",
     ],
     ".gitignore": [".cache/"],
     "references/live_source_adapter_policy.md": [
@@ -115,6 +120,18 @@ REQUIRED_TEXT = {
         "validate_records.py",
         "publication-grade correctness",
         "human verification",
+    ],
+    "tests/report_generation_hardening/README.md": [
+        "adapter-aware Markdown report generation",
+        "not publication-grade correctness",
+        "Source records are summarized",
+    ],
+    "tests/report_generation_hardening/report_generation_output.md": [
+        "Source And Verification Summary",
+        "preprint-only; not accepted without independent verification",
+        "metadata/partial verification; acceptance remains cautious",
+        "non-main paper type; do not treat as main-conference evidence",
+        "do not prove publication-grade correctness",
     ],
     "examples/demo_outputs/README.md": [
         "not publication-ready",

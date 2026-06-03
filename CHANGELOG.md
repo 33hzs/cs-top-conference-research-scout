@@ -10,6 +10,7 @@
 - Added a small adapter-assisted live smoke sanity check and hardened URL/ID lookup behavior, while keeping adapters as provenance helpers rather than publication-grade verification.
 - Added a small adapter-to-workflow integration sanity check showing verified/enriched records can flow into scoring and report generation without changing controlled demo outputs.
 - Added dependency-free schema/provenance validation to catch provenance drift while allowing labeled partial or uncertain records.
+- Hardened Markdown report generation to summarize adapter provenance, uncertainty, source links, and caution labels without raw provenance dumps.
 - Added live-source adapter policy and provenance schema references.
 - Preserved v0.2.0-pre local scripts, templates, and controlled demo outputs unchanged.
 - Deferred Semantic Scholar, OpenAlex, full-PDF reading, code reproducibility inspection, PPTX generation, and Zotero/BibTeX export.
