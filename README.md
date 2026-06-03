@@ -1,79 +1,166 @@
 # CS Top Conference Research Scout
 
-`cs-top-conference-research-scout` is a reusable Agent Skill for computer science research scouting. It helps an AI research agent search top-tier CS conference literature, verify paper status, screen and cluster papers, identify evidence-grounded research gaps, generate feasible research ideas, rank those ideas, and draft a clear academic presentation outline.
+![License](https://img.shields.io/badge/license-Apache--2.0-blue)
+![Version](https://img.shields.io/badge/version-v0.5.0-brightgreen)
+![Python](https://img.shields.io/badge/python-3.x-blue)
+![Agent Skill](https://img.shields.io/badge/agent%20skill-Codex%20%7C%20Claude%20Code%20%7C%20Cursor-purple)
+![Status](https://img.shields.io/badge/status-controlled%20workflow-orange)
 
-Version `0.5.0` is a mature controlled workflow release that preserves conservative evidence-hygiene boundaries. The repository provides workflow rules, rubrics, templates, tests, local helper scripts, two controlled real demo outputs with audits, one-step research-to-PPT guidance, and an optional minimal live-source adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv. It is not a live search engine and does not provide publication-grade automation.
+From CS research topic to verified candidate papers, research gaps, ranked ideas, and supervisor-meeting PPT outline.
 
-All generated research outputs require human verification against official or trusted sources before being used in a thesis proposal, manuscript, presentation, or supervisor decision. This skill is not a publication-ready literature review generator.
+`cs-top-conference-research-scout` is a reusable Agent Skill for computer science research scouting. It helps Codex, Claude Code, Cursor, and similar AI coding/research agents structure top-conference literature search, paper verification, candidate screening, gap analysis, idea generation, report writing, and academic PPT outline creation.
 
-The repository is designed for Claude Code, Codex, Cursor, and other agents that support `SKILL.md`-style workflows.
+## What This Project Is
 
-## Who Should Use It
+- A controlled research-scouting workflow for computer science topics.
+- A reusable Agent Skill with `SKILL.md`, references, templates, examples, tests, and safe local helper scripts.
+- A one-step topic-to-report-to-PPT-outline workflow when the user provides a topic and optional venue/time scope.
+- A provenance-preserving workflow with optional no-key adapters for DBLP, ACL Anthology, OpenReview, CVF, and arXiv.
 
-- Graduate students preparing a thesis proposal or supervisor meeting
-- Researchers exploring a new CS topic
-- Research groups comparing directions before committing compute
-- AI coding/research agents that need a disciplined literature-to-idea workflow
+## What This Project Is Not
 
-## What It Produces
+- Not a live search engine.
+- Not publication-grade automation.
+- Not a publication-ready literature review generator.
+- Not a replacement for human verification, full paper reading, supervisor judgment, or domain expertise.
+- Not a code reproducibility inspector.
 
-- Research scope and assumptions
-- Search strategy and source provenance
-- Candidate paper table
-- Paper screening scores and categories
-- Core paper cards
-- Paper cluster matrix
-- Gap Evidence Matrix
-- Paper-level idea seeds
-- Merged and ranked research ideas
-- Minimum viable experiment plan
-- Academic PPT outline with speaker notes
-- Optional PPTX plan when a PPTX-capable tool is available
+All generated research outputs require human verification against official or trusted sources before use in a thesis proposal, manuscript, presentation, or supervisor decision.
 
-## v0.5.0 Release Status
+## One-Step Quick Start
 
-This release is suitable for controlled research-scouting demos, source-verification experiments, one-step research-to-PPT workflows, and agent workflow testing. It is not v1.0-ready and does not provide publication-grade automation.
+Minimum input: a research topic or direction.
 
-What works:
+Recommended input: topic, keywords, venue scope, time window, paper-type rules, arXiv policy, PPTX preference, and compute/resource constraints.
 
-- Skill activation and workflow structure
-- CS top-conference venue filtering
-- Source-prioritized search strategy
-- Paper-type separation
-- Candidate screening and tiering
-- Gap Evidence Matrix
-- Idea seed generation and idea ranking
-- PPT outline generation
-- Local safe helper scripts
-- Two controlled real demos with audits
-- Optional no-key adapter MVP for DBLP, ACL Anthology, OpenReview, CVF, and arXiv
-- Local JSON cache under `.cache/source_adapters/`
-- Small adapter-assisted live smoke sanity check under `tests/adapter_live_smoke/`
-- Small adapter-to-workflow integration sanity check under `tests/adapter_workflow_integration/`
-- Local dependency-free schema/provenance validation for adapter and workflow outputs
-- Adapter-aware Markdown report generation that summarizes provenance without raw source dumps
-- Adapter-aware PPT outline generation with evidence-hygiene summaries and cautious paper labels
-- One-step research-to-PPT workflow guidance for Codex, Claude Code, Cursor, and similar agents
+Copyable prompt for Codex / Claude Code / Cursor:
 
-What does not work yet:
+```text
+Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS]. Find candidate papers, select at least 10 core papers if enough verified papers exist, build a gap evidence matrix, rank research ideas, and generate a supervisor-meeting PPT outline. Generate PPTX only if supported. Preserve provenance and uncertainty.
+```
 
-- No automatic full-PDF reading
-- No automatic code reproducibility verification
-- No publication-grade guarantee
-- No default PPTX generation
-- No Semantic Scholar or OpenAlex adapters yet
-- No Zotero/BibTeX export yet
-- Citation counts are not used as a primary ranking signal
+Expected one-step outputs:
 
-Controlled demo outputs:
+- candidate paper pool;
+- at least 10 core papers when enough verified and relevant papers exist;
+- explanation when fewer than 10 verified highly relevant papers are found;
+- paper clusters;
+- Gap Evidence Matrix;
+- ranked research ideas;
+- final Markdown report;
+- supervisor-meeting PPT outline;
+- PPTX only if explicitly requested and PPTX-capable tooling is available.
 
-- [Medical image classification demo](examples/demo_outputs/medical_image_classification_demo/)
-- [RAG reliability demo](examples/demo_outputs/rag_reliability_demo/)
+## Workflow
 
-Both demos are marked **keep after revision** after audit. They demonstrate workflow behavior, not exhaustive coverage or publication-ready scholarship.
+```mermaid
+flowchart LR
+    A["Topic / Scope"] --> B["Search / Verify Sources"]
+    B --> C["Candidate Paper Pool"]
+    C --> D["Screen + Core Papers"]
+    D --> E["Paper Clusters"]
+    E --> F["Gap Evidence Matrix"]
+    F --> G["Idea Ranking"]
+    G --> H["Markdown Report"]
+    H --> I["PPT Outline"]
+```
+
+## Example Commands
+
+Clone:
+
+```bash
+git clone https://github.com/33hzs/cs-top-conference-research-scout.git
+cd cs-top-conference-research-scout
+```
+
+Validate locally:
+
+```bash
+python quick_validate.py
+python tests/run_adapter_fixture_tests.py
+python tests/run_record_validation_tests.py
+```
+
+One-step prompt:
+
+```text
+Use cs-top-conference-research-scout in one-step research-to-PPT mode for RAG evaluation and retrieval-augmented generation reliability. Scope: SIGIR, ACL, EMNLP, NAACL, WWW, KDD, ICLR, NeurIPS, 2021-2026. Include arXiv only as supplementary evidence. Produce candidate papers, core papers, clusters, gaps, ranked ideas, a Markdown report, and a supervisor-meeting PPT outline.
+```
+
+Optional adapter-assisted commands:
+
+```bash
+python scripts/search_sources.py --source dblp --query "Self-RAG" -o results.json
+python scripts/verify_papers.py candidate_papers.json --sources dblp,acl,openreview,cvf -o verified.json
+python scripts/enrich_papers.py verified.json --sources dblp,arxiv -o enriched.json
+python scripts/validate_records.py enriched.json
+```
+
+Offline workflow commands:
+
+```bash
+python scripts/normalize_papers.py raw_papers.json -o normalized_papers.json
+python scripts/score_papers.py normalized_papers.json -o scored_papers.json
+python scripts/score_gaps.py gaps.json -o scored_gaps.json
+python scripts/deduplicate_ideas.py idea_seeds.json -o merged_ideas.json
+python scripts/score_ideas.py merged_ideas.json -o ranked_ideas.json
+python scripts/export_markdown_report.py --papers scored_papers.json --gaps scored_gaps.json --ideas ranked_ideas.json -o final_report.md
+python scripts/build_ppt_outline.py --papers scored_papers.json --gaps scored_gaps.json --ideas ranked_ideas.json -o ppt_outline.md
+```
+
+## Example Output Tree
+
+Generated research runs should stay outside `examples/demo_outputs/` unless explicitly audited as generic repository demos.
+
+```text
+research_runs/<topic>/
+├── research_plan.md
+├── candidate_papers.json
+├── scored_papers.json
+├── gap_evidence_matrix.md
+├── ranked_ideas.md
+├── final_report.md
+└── ppt_outline.md
+```
+
+`research_runs/` is ignored by Git by default so user-specific pilot runs are not published accidentally.
+
+## Feature Matrix
+
+| Capability | Status | Notes |
+|---|---:|---|
+| One-step research-to-PPT | Supported | Topic plus optional scope can drive the workflow. |
+| Adapter MVP | Supported | DBLP, ACL Anthology, OpenReview, CVF, arXiv. |
+| Markdown report | Supported | Adapter-aware provenance summaries. |
+| PPT outline | Supported | Supervisor-meeting style, cluster/gap/idea-driven. |
+| PPTX generation | Optional / not default | Only when explicitly requested and tooling exists. |
+| Full-PDF reading | Deferred | Human reading remains required. |
+| Code reproducibility inspection | Deferred | Code links are listed cautiously unless explicitly inspected. |
+| Semantic Scholar / OpenAlex | Deferred | Future enrichment only; not acceptance verification. |
+
+## Trust Model And Evidence Hygiene
+
+- arXiv-only papers remain `preprint_only` or supplementary evidence.
+- DBLP verifies bibliographic metadata and is treated as metadata/partial verification when official proceedings context is ambiguous.
+- OpenReview requires explicit accepted/poster/oral/spotlight status before acceptance claims.
+- CVF verifies only clear CVPR/ICCV/ECCV main proceedings pages.
+- ACL Findings/demo/workshop/non-main records remain distinct from main conference papers.
+- GitHub/code links are unverified unless directly matched to the paper.
+- Uncertainty, source provenance, verified fields, and uncertain fields should remain visible in outputs.
+- Citation counts are weak signals and must not dominate rankings.
+
+## Who Should Use This
+
+- Graduate students preparing supervisor meetings or thesis proposals.
+- Researchers exploring unfamiliar CS areas.
+- Research groups comparing possible project directions.
+- AI coding/research agents that need a disciplined literature-to-idea workflow.
 
 ## Documentation
 
+- [Docs index](docs/README.md)
+- [GitHub quickstart](docs/GITHUB_QUICKSTART.md)
 - [Usage guide](docs/USAGE_GUIDE.md)
 - [One-step research-to-PPT workflow](docs/ONE_STEP_RESEARCH_TO_PPT.md)
 - [Workflow overview](docs/WORKFLOW_OVERVIEW.md)
@@ -81,152 +168,84 @@ Both demos are marked **keep after revision** after audit. They demonstrate work
 - [v0.5.0 release notes](RELEASE_NOTES_v0.5.0_DRAFT.md)
 - [Final v0.5.0 release readiness checklist](FINAL_RELEASE_READINESS_v0.5.0.md)
 
-## One-Step Use With Codex / Claude Code
+## Examples
 
-Copyable prompt:
-
-```text
-Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS]. Find candidate papers, select at least 10 core papers if enough verified papers exist, build a gap evidence matrix, rank research ideas, and generate a supervisor-meeting PPT outline. Generate PPTX only if supported. Preserve provenance and uncertainty.
-```
-
-Minimum input is a research topic or direction. Add keywords, venue scope, time window, paper-type rules, arXiv policy, PPTX preference, and compute constraints when they matter.
-
-If fewer than 10 verified highly relevant papers exist, the skill should report the shortage and use verified direct plus adjacent/foundational papers rather than fabricating papers.
-
-## Optional Live-Source Adapter MVP
-
-v0.5.0 includes optional adapter scripts:
-
-```bash
-python scripts/search_sources.py --source dblp --query "Self-RAG" -o results.json
-python scripts/verify_papers.py candidate_papers.json --sources dblp,acl,openreview,cvf -o verified.json
-python scripts/enrich_papers.py candidate_papers.json --sources dblp,arxiv -o enriched.json
-```
-
-Adapters are no-key by default and use public sources. They fail softly, preserve provenance, and mark uncertainty instead of fabricating fields.
-
-Trust rules:
-
-- DBLP verifies bibliographic metadata such as title, venue, and year; it is not full official proceedings proof when ambiguous.
-- ACL Anthology verifies ACL-family venue, year, paper type, and Anthology URL, including main vs Findings/demo distinction.
-- OpenReview verifies accepted/poster/oral/spotlight status only when explicit.
-- CVF verifies CVPR/ICCV/ECCV accepted main proceedings pages only when page context is clear.
-- arXiv verifies preprint metadata only and can never verify accepted conference status.
-
-Semantic Scholar and OpenAlex are deferred to a later release and must not be used as acceptance-verification sources in v0.5.0.
-
-Small adapter-assisted smoke tests are recorded in `tests/adapter_live_smoke/` and `tests/adapter_workflow_integration/`. They check known-paper behavior and adapter-to-workflow compatibility, including an arXiv-only preprint case. These are sanity checks only: fixture-based tests remain the default reproducible validation path, and live adapter outputs remain provenance helpers rather than publication-grade verification. The controlled demo outputs under `examples/demo_outputs/` were not modified by these adapter smoke tests.
-
-Schema/provenance validation is available with `scripts/validate_records.py`. It is local and dependency-free, allows partial or uncertain records when they are labeled, and catches provenance drift across verify, enrich, score, and report workflows. Passing validation does not prove publication-grade correctness; human verification against official sources is still required.
-
-Markdown report generation with `scripts/export_markdown_report.py` can summarize adapter provenance, verified fields, uncertain fields, source links, and status cautions. arXiv/preprint-only, DBLP metadata-only, and non-main records remain visibly cautious. This reporting layer supports review; it does not replace full source verification or paper reading.
-
-PPT outline generation with `scripts/build_ppt_outline.py` can summarize adapter evidence hygiene, including verification-status counts, paper-type counts, cautious labels for preprints and metadata-only records, and backup paper-card suggestions. The outline remains cluster/gap/idea-driven and presentation-only; PPTX is not generated by default, and the outline does not replace source verification.
-
-## Installation
-
-Copy the `cs-top-conference-research-scout/` folder into your agent's skills directory, or keep it in a project repository and explicitly ask the agent to use it.
-
-Example:
-
-```bash
-cp -r cs-top-conference-research-scout ~/.codex/skills/
-```
-
-For Claude Code, Codex, Cursor, or similar tools, ensure the folder contains `SKILL.md` at its root.
-
-## Quick Start: Codex
-
-Copy the folder into your Codex skills directory or keep it in the workspace and ask:
-
-```text
-Use the skill at ./cs-top-conference-research-scout to scout my topic. Do not run a real search until you state the plan and source assumptions.
-```
-
-## Quick Start: Claude Code
-
-Place the folder where Claude Code can read it, then ask:
-
-```text
-Use cs-top-conference-research-scout for a top-conference CS literature scout. Start by reading SKILL.md and only the relevant references.
-```
-
-## Example Use
-
-```text
-Use cs-top-conference-research-scout to scout recent Tier S/A papers on lightweight Vision Transformers for medical image classification from 2021-2026. Include arXiv only as supplementary evidence, prioritize papers with code, generate a research report and supervisor-meeting PPT outline.
-```
-
-More examples are in `examples/`.
-
-Additional public-facing examples:
-
+- [One-step research-to-PPT](examples/one_step_research_to_ppt_prompt.md)
 - [Adapter-assisted literature scout](examples/adapter_assisted_literature_scout_prompt.md)
 - [Verified RAG reliability scout](examples/verified_rag_reliability_scout_prompt.md)
 - [Medical image classification with adapter help](examples/medical_image_classification_adapter_prompt.md)
 - [Report and PPT outline from existing records](examples/report_and_ppt_outline_prompt.md)
 - [No-adapter offline workflow](examples/no_adapter_offline_workflow_prompt.md)
-- [One-step research-to-PPT](examples/one_step_research_to_ppt_prompt.md)
+
+Controlled demo outputs:
+
+- [Medical image classification demo](examples/demo_outputs/medical_image_classification_demo/)
+- [RAG reliability demo](examples/demo_outputs/rag_reliability_demo/)
+
+The controlled demos demonstrate workflow behavior, not exhaustive coverage or publication-ready scholarship.
 
 ## Default Venue Scope
 
-The skill includes default top-CS venue tiering:
+Tier S defaults include CVPR, ICCV, ECCV, NeurIPS, ICML, ICLR, ACL, EMNLP, SIGIR, KDD, WWW/The Web Conference, CHI, SIGMOD, VLDB, ICSE, and MICCAI.
 
-- Tier S: CVPR, ICCV, ECCV, NeurIPS, ICML, ICLR, ACL, EMNLP, SIGIR, KDD, WWW/The Web Conference, CHI, SIGMOD, VLDB, ICSE, MICCAI
-- Tier A: AAAI, IJCAI, WACV, NAACL, COLING, CIKM, WSDM, ICDM, UbiComp, UIST, FSE, ASE, OOPSLA, ICDE
+Tier A defaults include AAAI, IJCAI, WACV, NAACL, COLING, CIKM, WSDM, ICDM, UbiComp, UIST, FSE, ASE, OOPSLA, and ICDE.
 
-Users can override the venue list and tiers for a specific run.
+Users can override venues and tiers for a specific run.
 
-## Expected Outputs
+## FAQ
 
-The default output is a Markdown research report plus a PPT outline. PPTX generation is intentionally second-stage: the skill first builds a coherent evidence-driven outline, then uses a separate PPTX-capable tool only if requested.
+### Can it generate PPTX?
+
+PPTX is optional and not generated by default. The skill produces a Markdown PPT outline first. Convert to PPTX only when the user explicitly requests it and PPTX-capable tooling is available.
+
+### Can it guarantee all relevant papers?
+
+No. It structures search and verification, but it cannot guarantee complete coverage. Human verification and additional source review are required.
+
+### Can I use arXiv papers?
+
+Yes, as supplementary evidence. arXiv-only papers must not be labeled as accepted top-conference papers unless acceptance is independently verified from an official or trusted source.
+
+### What if fewer than 10 core papers are found?
+
+The skill should report the shortage and use verified direct plus adjacent/foundational papers. It should not fabricate papers to satisfy the count.
+
+### Does it run code repositories?
+
+No. It may record code links, but code repository reproducibility inspection is deferred and code links are unverified unless explicitly checked.
+
+### Does it need API keys?
+
+No. The adapter MVP is no-key by default. Paid API keys are not required.
 
 ## Limitations
 
-- v0.5.0 is a controlled workflow repository with optional adapters, not a live literature-search engine.
-- Adapter outputs are aids for provenance and verification, not a substitute for human review.
-- API keys are not required.
-- Semantic Scholar and OpenAlex adapters are deferred.
-- It does not perform automatic full-PDF reading.
-- It does not automatically inspect code repositories for reproducibility.
-- It is not a publication-ready literature review generator.
-- The skill does not guarantee complete coverage without live source access.
-- Citation counts and code availability may be stale unless checked at execution time.
-- It is a research scouting workflow, not a substitute for expert review.
-- It does not treat arXiv-only papers as accepted top-conference papers unless acceptance is independently verified.
-- Helper scripts score structured inputs; they do not perform live API search by default.
+- Controlled workflow skill, not a live literature-search engine.
+- Not a publication-ready literature review generator.
+- No publication-grade guarantee.
+- No automatic full-PDF reading.
+- No automatic code reproducibility inspection.
+- No default PPTX generation.
+- No Semantic Scholar or OpenAlex adapters.
+- No Zotero/BibTeX export.
+- No citation-count-first ranking.
 
-## Roadmap
-
-- Harden optional public adapters and add more fixture-based tests.
-- Add Semantic Scholar and OpenAlex enrichment adapters after the MVP stabilizes.
-- Add BibTeX and CSL export.
-- Add official-proceedings URL helpers for major CS venues.
-- Add stronger duplicate detection with optional embeddings when available.
-- Add deeper paper-card extraction and optional PDF reading workflows.
-- Add reproducibility-oriented code repository inspection workflow.
-- Add CI tests for script behavior and schema validation.
-
-## Safety and Security Notes
+## Safety And Security
 
 - Review `SKILL.md` and scripts before installing any third-party skill.
-- Do not expose private SSH keys, API keys, browser passwords, wallet files, or personal documents.
-- Use read-only workflows for literature search whenever possible.
+- Do not expose SSH keys, API keys, browser passwords, wallet files, or private documents.
+- Prefer read-only workflows for literature search.
 - Do not commit API keys or private paper notes to GitHub.
 
-See `SECURITY.md` and `tests/security_checklist.md`.
+See [SECURITY.md](SECURITY.md) and [tests/security_checklist.md](tests/security_checklist.md).
 
-## License and Attribution
+## License And Attribution
 
 This project is newly written and released under Apache-2.0.
 
-During creation, the workflow patterns of K-Dense-AI scientific research skills and Gabberflast academic presentation skill were inspected for conceptual inspiration: modular `SKILL.md` design, staged research workflow, citation verification emphasis, and academic slide principles such as action titles and evidence-driven presentation. No large text blocks, code, templates, or proprietary content were copied.
+During creation, workflow patterns from K-Dense-AI scientific research skills and Gabberflast academic presentation skill were inspected for conceptual inspiration: modular `SKILL.md` design, staged research workflow, citation verification emphasis, and academic slide principles such as action titles and evidence-driven presentation. No large text blocks, code, templates, or proprietary content were copied.
 
 License audit notes:
 
-- K-Dense-AI `scientific-agent-skills` repository: MIT license at repository level; inspected skill metadata also indicated MIT.
+- K-Dense-AI `scientific-agent-skills`: repository-level MIT license; inspected skill metadata also indicated MIT.
 - Gabberflast `academic-pptx-skill`: README states MIT, but inspected `SKILL.md` indicated proprietary terms and referenced a `LICENSE.txt` that was not retrievable during inspection. This repository therefore uses only high-level conceptual inspiration from that project.
-
-## Repository Status
-
-GitHub release files are included: `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `RELEASE_CHECKLIST.md`, `VERSION`, `.gitignore`, tests, examples, templates, adapters, and helper scripts. The repository is ready for controlled `v0.5.0` release, not v1.0 publication claims.

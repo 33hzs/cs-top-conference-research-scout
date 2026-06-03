@@ -4,6 +4,14 @@ These prompts demonstrate one-step use for the whole skill repository. They are 
 
 ## Generic Template
 
+### Minimal Prompt
+
+```text
+Use cs-top-conference-research-scout to scout [TOPIC]. Produce candidate papers, core papers if enough verified papers exist, research gaps, ranked ideas, a Markdown report, and a supervisor-meeting PPT outline. Preserve provenance and uncertainty.
+```
+
+### Detailed Prompt
+
 ```text
 Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS].
 
@@ -61,4 +69,3 @@ Output preference: Markdown report plus supervisor-meeting PPT outline.
 
 Prioritize verified direct papers, preserve arXiv-only papers as supplementary, and avoid forcing weak ideas if the literature is already too complete or hard to extend.
 ```
-

@@ -1,0 +1,61 @@
+# GitHub Quickstart
+
+This guide helps a public user clone, validate, and use `cs-top-conference-research-scout` with Codex, Claude Code, Cursor, or another agent that can read `SKILL.md`.
+
+## Clone
+
+```bash
+git clone https://github.com/33hzs/cs-top-conference-research-scout.git
+cd cs-top-conference-research-scout
+```
+
+## Validate
+
+```bash
+python quick_validate.py
+python tests/run_adapter_fixture_tests.py
+python tests/run_record_validation_tests.py
+```
+
+These checks are local and do not require live network access or API keys.
+
+## Use With Codex
+
+```text
+Use the skill in this repository. Read SKILL.md and use one-step research-to-PPT mode for [TOPIC]. Scope: [VENUES], [YEARS]. Preserve provenance and uncertainty. Generate a Markdown report and supervisor-meeting PPT outline; generate PPTX only if supported and approved.
+```
+
+## Use With Claude Code
+
+```text
+Use cs-top-conference-research-scout from this repository. Start from SKILL.md, read only the relevant references/templates, and scout [TOPIC] from [VENUES] during [YEARS]. Select at least 10 core papers if enough verified papers exist, otherwise explain the shortage.
+```
+
+## One-Step Prompt
+
+```text
+Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS]. Find candidate papers, select at least 10 core papers if enough verified papers exist, build paper clusters, build a Gap Evidence Matrix, rank research ideas, produce a final Markdown report, and generate a supervisor-meeting PPT outline. Preserve provenance and uncertainty.
+```
+
+## Expected Output
+
+- research plan and assumptions;
+- candidate paper pool;
+- core paper selection or shortage explanation;
+- paper clusters;
+- Gap Evidence Matrix;
+- ranked research ideas;
+- final Markdown report;
+- supervisor-meeting PPT outline;
+- verification checklist.
+
+## Limitations
+
+- Not a live search engine.
+- Not publication-grade automation.
+- Human verification is required.
+- Full-PDF reading is not automated.
+- Code reproducibility inspection is not implemented.
+- PPTX generation is optional and not default.
+- Semantic Scholar and OpenAlex adapters are deferred.
+
