@@ -67,15 +67,23 @@ Use one-step mode when the user provides a research topic or direction and asks 
 
 Use this mode when the user asks to learn, study, summarize, or teach a research direction rather than only find gaps or generate project ideas.
 
-- Prefer paper-by-paper organization before cluster-level synthesis.
-- For each core paper, summarize title, link, venue/year, problem, method in 1-2 sentences, methodology, main figure design, innovation, experiments, limitations, reusable ideas, and related gaps.
-- Main figure analysis must be based on the official PDF, official paper page, or user-provided figure. If not inspected, mark the figure field as `not inspected`.
-- Methodology analysis should distinguish verified paper content from inferred interpretation.
-- Output both paper-centric and gap-centric views: paper method cards, main figure analysis cards, method taxonomy table, paper-to-gap matrix, and Gap Evidence Matrix.
-- Ranked ideas must include supporting paper names and links.
-- PPT output should be learning-oriented, not supervisor-pitch-only: teach method families, figure designs, paper differences, gaps, and idea inspiration.
-- PDF or Markdown notes can be used for deeper reading notes when the user requests learning material.
-- Do not claim publication-grade correctness or invent figure details, method details, experiments, links, datasets, or results.
+Treat this as Paper-Centric Deep Learning Digest Mode when the user wants methodology learning, real main-figure learning, main figure design, figure-design sense, method taxonomy, paper-to-gap mapping, or idea inspiration.
+
+- Preserve Research Scout Mode and One-Step Research-to-PPT Mode behavior. Learning Digest Mode is an additional learning-oriented mode, not a replacement.
+- Default to paper-first organization: short scope and coverage summary, selected paper list, selected papers one by one, candidate list, method taxonomy, paper-to-gap matrix, gap summary, idea inspiration, minimum experiment suggestions, then source coverage and uncertainty checklist.
+- Language policy: when the user requests Chinese learning material, write the main explanation in Chinese; keep paper titles in original English; keep technical terms in English where appropriate, such as `knowledge distillation`, `logits`, `feature maps`, `calibration`, `KL divergence`, `ECE`, `NLL`, and `teacher-student mismatch`; venue names remain abbreviations.
+- User-facing naming policy: do not use `P01/P02/G01/I01` as primary visible labels. Use full paper titles as primary identifiers. Tables may include simple numeric order, but every paper row must include full paper title. Gaps and ideas use natural-language names.
+- Search coverage policy: perform comprehensive coverage within the user-specified venues, years, and trusted sources, but do not claim absolute completeness. Use wording such as "comprehensive within checked official/trusted sources." Output a venue/year/source coverage checklist and possible missing-source risks.
+- Selection defaults: build 30-50 candidates when feasible; select 10-15 papers by default, expandable to 20 when enough verified high-quality papers exist. If fewer than 10 selected papers exist, explain why and do not fabricate.
+- Selected-vs-candidate distinction: selected papers require deeper reading, methodology explanation, figure source/caption work, limitations, reusable ideas, and uncertainty notes. Candidate papers require verified source metadata and meaningful one-sentence method classification, but no figure extraction by default.
+- For each selected paper, include full title, authors, venue/year, paper type, official link, PDF link, code/project link if available, verification status, problem, method in 1-2 sentences, detailed methodology, main innovation, experiments/datasets/baselines/metrics/results if verified, limitations, reusable ideas, writing/figure-design patterns, and uncertainty notes.
+- Figure policy: selected papers should include at least one true main figure when available. Every embedded figure must include figure number, original caption, source link/PDF/page, and local provenance. If image extraction fails, include figure number, caption, source, and not-embedded reason. If not inspected, mark `not inspected`. Do not fabricate figure details.
+- Keep figure-embedded outputs local under `research_runs/`; do not add paper figure files or figure-embedded outputs to GitHub.
+- GitHub/code policy: perform light inspection only when useful. Check whether official GitHub/project page exists, README presence, visible training/evaluation instructions, requirements/environment files, and weak signals such as last update/stars/issues if easy. Do not run code or download large models/datasets. High method value without code can remain selected but mark high method value, low reproducibility.
+- Gap policy: provide both paper-centric and gap-centric views; gaps use natural-language titles; list supporting paper full titles, venue/year, and links; separate author-stated limitations from inferred gaps; mark strength as strong, moderate, weak, or exploratory; do not force weak gaps.
+- Idea policy: ideas use natural-language titles; include supporting paper full titles and links; explain which observations led to the idea, feasibility, why it is not a minor tweak, a minimum experiment suggestion, and failure risk. Ideas appear after paper-by-paper learning, not before.
+- Default staged output: Markdown deep learning digest first. Generate PDF and/or PPTX only after Markdown approval and explicit user request.
+- Do not claim publication-grade correctness or invent papers, links, code repositories, figures, captions, methods, experiments, datasets, metrics, or results.
 
 ## Required Factuality Rules
 
@@ -160,6 +168,11 @@ Use templates when producing matching artifacts:
 - `templates/main_figure_analysis_card.md`: main figure or method diagram analysis.
 - `templates/method_taxonomy_table.md`: method-family taxonomy for learning-oriented synthesis.
 - `templates/paper_to_gap_matrix.md`: paper-centric mapping from papers to gaps and idea seeds.
+- `templates/deep_learning_digest_report.md`: full paper-first learning digest report.
+- `templates/candidate_paper_list.md`: verified candidate-paper list with selected/candidate distinction.
+- `templates/figure_source_table.md`: figure source, caption, embedding, and uncertainty tracking.
+- `templates/ideas_with_paper_links.md`: natural-language idea table with supporting paper links.
+- `templates/source_coverage_checklist.md`: venue/year/source coverage and missing-risk checklist.
 - `templates/paper_cluster_matrix.md`: cluster-driven synthesis.
 - `templates/gap_evidence_matrix.md`: evidence-backed gap analysis.
 - `templates/idea_seed_table.md`: paper-level idea seeds.

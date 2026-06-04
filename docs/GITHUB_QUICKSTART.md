@@ -45,8 +45,10 @@ Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEAR
 ## Learning Digest Prompt
 
 ```text
-Use cs-top-conference-research-scout in Paper-Centric Learning Digest Mode for [TOPIC]. For each core paper, summarize methodology, main figure design, experiments, limitations, reusable ideas, and related gaps. Produce paper method cards, a method taxonomy table, paper-to-gap matrix, Gap Evidence Matrix, ranked ideas with paper names and links, and a learning-oriented PPT outline.
+Use cs-top-conference-research-scout in Paper-Centric Deep Learning Digest Mode for [TOPIC]. Build a candidate pool of 30-50 papers when feasible, select 10-15 papers for deeper learning, and keep selected papers separate from candidate papers. For each selected paper, include full title, authors, venue/year, official link, PDF link, code/project link if available, methodology, true main figure number/caption/source when available, experiments, limitations, reusable ideas, and uncertainty notes. Produce a method taxonomy table, paper-to-gap matrix, natural-language gap summary, ranked ideas with supporting full paper titles and links, and a source coverage checklist. Output Markdown first.
 ```
+
+More examples: [Paper-Centric Deep Learning Digest prompts](../examples/paper_learning_digest_prompt.md).
 
 ## Expected Output
 

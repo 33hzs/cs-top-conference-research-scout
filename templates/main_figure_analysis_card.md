@@ -1,17 +1,27 @@
 # Main Figure Analysis Card
 
+Use this only for figures inspected from an official PDF, official paper page, or user-provided figure. If the figure was not visually inspected, write `not inspected` and do not fabricate visual details.
+
 ## Paper Identity
 
-- Paper ID:
-- Title:
+- Full paper title:
+- Authors:
+- Venue / year:
 - Official URL:
 - PDF / figure source:
+
+## Figure Source
+
 - Figure number or name:
-- Inspection status: inspected / not inspected
+- Original caption:
+- Source page / PDF link:
+- Embedded image path, if local and allowed:
+- Not embedded reason, if applicable:
+- Image-level inspection status: inspected / not inspected
 
 ## What The Figure Shows
 
-Describe the figure in plain language.
+Describe the figure in plain language based on the inspected source.
 
 ## Visual Structure
 
@@ -19,13 +29,14 @@ Describe the figure in plain language.
 - Flow direction:
 - Inputs:
 - Outputs:
+- Teacher / student flow, if applicable:
 - Modules:
 - Losses or objectives:
-- Data or evaluation flow:
+- Data flow or evaluation flow:
 
-## Method Pipeline
+## Method Pipeline Or Analysis Pipeline
 
-Explain how the figure represents the method pipeline.
+Explain how the figure represents the method, experiment, or failure analysis.
 
 ## Why The Figure Works
 
@@ -33,17 +44,16 @@ What makes the figure useful for understanding the paper?
 
 ## What Is Missing Or Ambiguous
 
-What would confuse a reader? What does the figure hide?
+What would confuse a reader? What does the figure hide? What requires equation/table reading?
 
-## How To Redraw It
+## How A Student Could Redraw It
 
 Give a simple redraw plan for a student or presenter.
 
-## Learning Takeaways
+## Reusable Figure-Design Pattern
 
-What figure-design patterns are reusable?
+What figure-design pattern can be reused in another paper or presentation?
 
 ## Uncertainty Notes
 
-If the official PDF or figure was not inspected, mark analysis as not inspected.
-
+If the official PDF/page or figure image was not inspected, mark analysis as `not inspected`.

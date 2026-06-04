@@ -78,6 +78,18 @@ Use Learning Digest Mode when you want to build methodology sense and figure-des
 
 Main figure analysis requires official PDF, official paper page, or user-provided figure inspection. If the full paper or figure was not read, the digest should mark that field as `not inspected`.
 
+### Learning Digest Mode v2: Paper-Centric Deep Learning
+
+Learning Digest Mode v2 is not just gap and idea finding. It is a paper-first deep learning workflow for understanding methodology, real main figures, figure-design patterns, method families, paper-to-gap mapping, and idea inspiration.
+
+- Selected papers and candidate papers are separated: selected papers receive deeper methodology and figure analysis; candidate papers receive verified metadata, method classification, priority, and uncertainty notes.
+- Selected papers should include true main figure sources when available: figure number, original caption, official PDF/page source, embedded local figure if allowed, and a clear `not inspected` or not-embedded reason when needed.
+- Gaps and ideas use natural-language names and cite supporting papers by full title, venue/year, and link.
+- Coverage is described as comprehensive within checked official/trusted sources, not absolute completeness.
+- Figure-embedded outputs and paper figures should stay local under `research_runs/` and should not be committed to GitHub.
+
+See [Paper-Centric Deep Learning Digest Mode](docs/PAPER_LEARNING_DIGEST_MODE.md) and the [prompt examples](examples/paper_learning_digest_prompt.md).
+
 ## Workflow
 
 ```mermaid

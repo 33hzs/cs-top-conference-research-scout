@@ -48,6 +48,18 @@ Research Scout Mode 更偏向找 gap 和 idea；Paper-Centric Learning Digest Mo
 
 主图分析必须基于官方 PDF、官方论文页或用户提供的图。如果没有实际阅读 PDF 或主图，应明确标注 `not inspected`。
 
+### Learning Digest Mode v2: Paper-Centric Deep Learning
+
+Learning Digest Mode v2 不是只找 gap 和 idea，而是 paper-first 的深度学习工作流：逐篇理解 methodology、真实 main figure、figure-design sense、method taxonomy、paper-to-gap mapping 和 idea inspiration。
+
+- selected papers 和 candidate papers 必须分开：selected papers 做更深的 methodology 与 main figure 分析；candidate papers 保留 verified metadata、method family、selection priority 和 uncertainty notes。
+- selected papers 的 main figure 应尽量包含 figure number、original caption、official PDF/page source、可本地嵌入的 figure，以及 `not inspected` 或 not-embedded reason。
+- gaps 和 ideas 使用自然语言标题，不使用 G01/I01 作为主要可见标签；supporting papers 必须包含完整论文标题、venue/year 和链接。
+- coverage 只能表述为 comprehensive within checked official/trusted sources，不能声称绝对完整。
+- figure-embedded outputs 和 paper figures 应保留在本地 `research_runs/`，不要提交到 GitHub。
+
+详见 [Paper-Centric Deep Learning Digest Mode](docs/PAPER_LEARNING_DIGEST_MODE.md) 和 [prompt examples](examples/paper_learning_digest_prompt.md)。
+
 ## Codex / Claude Code 使用方式
 
 Codex 示例：
