@@ -27,7 +27,7 @@ These checks are local and do not require live network access or API keys.
 ## Use With Codex
 
 ```text
-Use the skill in this repository. Read SKILL.md and use one-step research-to-PPT mode for [TOPIC]. Scope: [VENUES], [YEARS]. Preserve provenance and uncertainty. Generate a Markdown report and supervisor-meeting PPT outline; generate PPTX only if supported and approved.
+Use the skill in this repository. Read SKILL.md and scout [TOPIC]. Scope: [VENUES], [YEARS]. Preserve provenance and uncertainty. Generate a Markdown report first; generate a supervisor-meeting PPT outline, PPTX, or PDF only if explicitly requested.
 ```
 
 ## Use With Claude Code
@@ -39,13 +39,13 @@ Use cs-top-conference-research-scout from this repository. Start from SKILL.md, 
 ## One-Step Prompt
 
 ```text
-Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS]. Find candidate papers, select at least 10 core papers if enough verified papers exist, build paper clusters, build a Gap Evidence Matrix, rank research ideas, produce a final Markdown report, and generate a supervisor-meeting PPT outline. Preserve provenance and uncertainty.
+Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS]. Find candidate papers, select at least 10 core papers if enough verified papers exist, build paper clusters, build a Gap Evidence Matrix, rank research ideas, and produce a final Markdown report. Generate a supervisor-meeting PPT outline, PPTX, or PDF only if explicitly requested. Preserve provenance and uncertainty.
 ```
 
 ## Learning Digest Prompt
 
 ```text
-Use cs-top-conference-research-scout in Paper-Centric Deep Learning Digest Mode for [TOPIC]. Build a candidate pool of 30-50 papers when feasible, select 10-15 papers for deeper learning, and keep selected papers separate from candidate papers. For each selected paper, include full title, authors, venue/year, official link, PDF link, code/project link if available, methodology, true main figure number/caption/source when available, experiments, limitations, reusable ideas, and uncertainty notes. Produce a method taxonomy table, paper-to-gap matrix, natural-language gap summary, ranked ideas with supporting full paper titles and links, and a source coverage checklist. Output Markdown first.
+Use cs-top-conference-research-scout in Paper-Centric Deep Learning Digest Mode for [TOPIC]. Build a candidate pool of 30-50 papers when feasible, select 10-15 papers for deeper learning, and keep selected papers separate from candidate papers. For each selected paper, include full title, authors, venue/year, official link, PDF link, code/project status, methodology, figure design analysis, experiments/evidence table, limitations, reusable ideas, and uncertainty notes. Produce a candidate table with roles, method taxonomy, Paper-to-Gap Matrix, natural-language gap summary, ranked ideas with supporting full paper titles and links, and source coverage checklist. Run the Markdown digest quality checklist and repair failures before declaring final-ready. Output Markdown only unless I explicitly request PPTX/PDF.
 ```
 
 More examples: [Paper-Centric Deep Learning Digest prompts](../examples/paper_learning_digest_prompt.md).
@@ -58,8 +58,8 @@ More examples: [Paper-Centric Deep Learning Digest prompts](../examples/paper_le
 - paper clusters;
 - Gap Evidence Matrix;
 - ranked research ideas;
-- final Markdown report;
-- supervisor-meeting PPT outline;
+- final Markdown report or Markdown-only learning digest;
+- optional supervisor-meeting PPT outline;
 - verification checklist.
 
 ## Limitations
@@ -67,7 +67,7 @@ More examples: [Paper-Centric Deep Learning Digest prompts](../examples/paper_le
 - Not a live search engine.
 - Not publication-grade automation.
 - Human verification is required.
-- Full-PDF reading is not automated.
+- Full-PDF reading is not guaranteed.
 - Code reproducibility inspection is not implemented.
 - PPTX generation is optional and not default.
 - Semantic Scholar and OpenAlex adapters are deferred.

@@ -5,16 +5,17 @@ description: Computer science research scouting skill for top-tier conference li
 
 # CS Top Conference Research Scout
 
-Use this skill to scout computer science literature from top venues, verify paper status, diagnose research gaps, and turn the evidence into feasible research ideas and an academic presentation outline.
+Use this skill to scout computer science literature from top venues, verify paper status, diagnose research gaps, and turn the evidence into feasible research ideas, self-learning digests, and optional academic presentation outlines.
 
 ## Execution Rules
 
-- Ask clarifying questions before deep execution when the topic, venue scope, time window, output depth, or inclusion rules are missing.
-- If scope is sufficient, proceed with defaults: recent 5 years, 30-50 candidates, about 10 core papers, main conference papers preferred, arXiv supplementary only, output report plus PPT outline.
+- Ask clarifying questions before deep execution only when the topic, venue scope, time window, output depth, or inclusion rules are too ambiguous to proceed safely.
+- If scope is sufficient, proceed with defaults: recent 3-5 years, CVPR/ICCV/ECCV/NeurIPS/NIPS/ICLR/ICML/AAAI for deep-learning-style topics unless the user specifies otherwise, 30-50 candidates when feasible, 10-15 selected core papers by default, main conference papers preferred, arXiv supplementary/background only, and one complete Markdown report or learning digest as the main final output.
 - For deep research tasks, first state a short research plan, assumptions, source priorities, and verification strategy.
-- For presentation tasks, generate the Markdown outline first. Generate PPTX only if the user explicitly requests it or approves the outline and a PPTX-capable tool is available.
+- For presentation tasks, generate the Markdown outline first. Generate PPTX/PDF only if the user explicitly requests it or approves the outline and a PPTX/PDF-capable tool is available.
 - Never run broad live searches without a topic and at least a rough area/task/method/dataset direction.
 - Treat optional adapters as provenance helpers, not publication-grade verification or full literature-search automation.
+- Do not generate PPTX/PDF by default. The default final artifact for learning-mode runs is Markdown-only.
 
 ## Clarify Scope
 
@@ -27,7 +28,7 @@ Ask only the questions needed to proceed:
 5. Include arXiv-only papers?
 6. Prioritize code/data availability?
 7. Compute/resource constraints?
-8. Output type: report, PPT outline, PPTX, or all
+8. Output type: Markdown learning digest/report by default, with PPT outline, PPTX, or PDF only if explicitly requested
 
 ## Core Workflow
 
@@ -44,9 +45,9 @@ Ask only the questions needed to proceed:
 11. Build a Gap Evidence Matrix. Support each gap with 2-3 papers whenever possible and include contradictory evidence.
 12. Generate 0-3 paper-level idea seeds per paper; allow zero useful ideas.
 13. Merge, deduplicate, score, and rank topic-level research ideas.
-14. Produce the final research report.
-15. Produce an academic PPT outline with action titles, citations, speaker notes, and backup slides.
-16. Optionally generate PPTX after outline approval.
+14. Produce the final Markdown research report or paper-centric learning digest.
+15. Produce an academic PPT outline only when requested or clearly useful for the user goal.
+16. Optionally generate PPTX/PDF only after explicit approval.
 
 ## One-Step Research-to-PPT Mode
 
@@ -54,7 +55,7 @@ Use one-step mode when the user provides a research topic or direction and asks 
 
 - If the user provides topic plus rough scope, proceed without excessive questioning.
 - Ask clarification only for blocking ambiguity, such as no usable topic, impossible venue/time scope, or unclear output safety constraints.
-- Use defaults when details are missing: recent 5 years, default top-CS venue scope, 30-50 candidate papers when feasible, at least 10 core papers when enough verified and relevant papers exist, arXiv supplementary only, and Markdown report plus supervisor-meeting PPT outline.
+- Use defaults when details are missing: recent 3-5 years, default top-CS venue scope, 30-50 candidate papers when feasible, at least 10 core papers when enough verified and relevant papers exist, arXiv supplementary only, and Markdown report first. A supervisor-meeting PPT outline is optional, not mandatory.
 - If fewer than 10 verified highly relevant papers exist, report the shortage and use verified direct plus adjacent/foundational papers instead of fabricating papers.
 - Preserve source provenance, paper type, acceptance verification status, verified fields, uncertain fields, and notes.
 - Do not fabricate papers, links, datasets, metrics, GitHub repositories, code availability, or results.
@@ -69,20 +70,30 @@ Use this mode when the user asks to learn, study, summarize, or teach a research
 
 Treat this as Paper-Centric Deep Learning Digest Mode when the user wants methodology learning, real main-figure learning, main figure design, figure-design sense, method taxonomy, paper-to-gap mapping, or idea inspiration.
 
-- Preserve Research Scout Mode and One-Step Research-to-PPT Mode behavior. Learning Digest Mode is an additional learning-oriented mode, not a replacement.
-- Default to paper-first organization: short scope and coverage summary, selected paper list, selected papers one by one, candidate list, method taxonomy, paper-to-gap matrix, gap summary, idea inspiration, minimum experiment suggestions, then source coverage and uncertainty checklist.
+- Core positioning: this mode is for student/researcher self-learning of a CS research direction. It is not a pitch-deck generator by default and not publication-grade literature review automation.
+- Preserve Research Scout Mode and One-Step Research-to-PPT Mode behavior. Learning Digest Mode is an additional learning-oriented mode, and its default final deliverable is one complete Markdown file.
+- Default to paper-first organization: table of contents, learning scope and usage assumptions, selected papers overview, selected papers one by one, candidate list, candidate method taxonomy, Paper-to-Gap Matrix, Research Gap Summary, Ranked Ideas with Supporting Papers, Source Coverage and Uncertainty Checklist, and final learning advice. This is the source coverage and uncertainty checklist for the run.
+- The main Markdown must be readable alone. PPTX/PDF are optional exports only when explicitly requested.
 - Language policy: when the user requests Chinese learning material, write the main explanation in Chinese; keep paper titles in original English; keep technical terms in English where appropriate, such as `knowledge distillation`, `logits`, `feature maps`, `calibration`, `KL divergence`, `ECE`, `NLL`, and `teacher-student mismatch`; venue names remain abbreviations.
 - User-facing naming policy: do not use `P01/P02/G01/I01` as primary visible labels. Use full paper titles as primary identifiers. Tables may include simple numeric order, but every paper row must include full paper title. Gaps and ideas use natural-language names.
 - Search coverage policy: perform comprehensive coverage within the user-specified venues, years, and trusted sources, but do not claim absolute completeness. Use wording such as "comprehensive within checked official/trusted sources." Output a venue/year/source coverage checklist and possible missing-source risks.
-- Selection defaults: build 30-50 candidates when feasible; select 10-15 papers by default, expandable to 20 when enough verified high-quality papers exist. If fewer than 10 selected papers exist, explain why and do not fabricate.
-- Selected-vs-candidate distinction: selected papers require deeper reading, methodology explanation, figure source/caption work, limitations, reusable ideas, and uncertainty notes. Candidate papers require verified source metadata and meaningful one-sentence method classification, but no figure extraction by default.
-- For each selected paper, include full title, authors, venue/year, paper type, official link, PDF link, code/project link if available, verification status, problem, method in 1-2 sentences, detailed methodology, main innovation, experiments/datasets/baselines/metrics/results if verified, limitations, reusable ideas, writing/figure-design patterns, and uncertainty notes.
-- Figure policy: selected papers should include at least one true main figure when available. Every embedded figure must include figure number, original caption, source link/PDF/page, and local provenance. If image extraction fails, include figure number, caption, source, and not-embedded reason. If not inspected, mark `not inspected`. Do not fabricate figure details.
+- Default scope when the user does not specify: CVPR, ICCV, ECCV, NeurIPS/NIPS, ICLR, ICML, and AAAI; recent 3-5 years; older foundational anchors only when useful.
+- Selection defaults: build 30-50 candidates when feasible; select 10-15 papers by default, expandable to max 20 only when strongly justified. If fewer than 10 selected papers exist, explain why and do not fabricate.
+- Exclusion defaults: exclude dataset distillation, dataset condensation, synthetic dataset generation, and coreset construction unless the user explicitly requests them. If such records are useful context, label them `excluded boundary`.
+- Paper role classification: every record must be labeled `selected core`, `candidate`, `background anchor`, `excluded boundary`, or `unresolved source row`. Candidate tables must not imply all records are selected. Rows without title or venue/year do not enter the candidate table; keep them in unresolved notes.
+- Selected-vs-candidate distinction: selected papers require deeper reading, methodology explanation, figure source/caption work, limitations, reusable ideas, evidence tables, and uncertainty notes. Candidate papers require verified source metadata and meaningful method classification, but no figure extraction by default.
+- For every selected paper, require full title, authors, venue/year, paper type, official page, PDF link, code/project link or human-readable code status, source confidence, method family, 一句话速览, 方法专家解读, 学生友好解释, 5-8 methodology bullets, 主图与 Figure Design Analysis, 创新点总结, 局限与注意点, 对后续 idea 的启发, and 实验与证据简表 with conservative extracted/not-extracted fields.
+- Source verification rules: arXiv is preprint/background only unless independently verified; DBLP is metadata-only unless official proceedings evidence exists; OpenReview acceptance requires explicit accepted/poster/oral/spotlight evidence; CVF verifies CVPR/ICCV/ECCV main proceedings only; do not fabricate links, papers, code, captions, metrics, or results.
+- Figure policy: selected papers should use real paper figures only when source/caption/image mapping is reliable. Embed real figures using local relative Markdown paths only in `research_runs/` outputs. Do not commit paper figures to GitHub. Missing figures should be cleanly marked as figure pending; older `not inspected` wording is acceptable only as a concise uncertainty note, not as a substitute for figure mapping QA. Do not use ugly placeholder boxes, mismatched images, or AI-generated replacement paper figures. Figure source/caption details should be compact, preferably in `<details>` blocks. Do not expose noisy fields such as `Figure status`, `Local figure path`, or `visual learning use only` in selected overview tables.
 - Keep figure-embedded outputs local under `research_runs/`; do not add paper figure files or figure-embedded outputs to GitHub.
-- GitHub/code policy: perform light inspection only when useful. Check whether official GitHub/project page exists, README presence, visible training/evaluation instructions, requirements/environment files, and weak signals such as last update/stars/issues if easy. Do not run code or download large models/datasets. High method value without code can remain selected but mark high method value, low reproducibility.
+- Code/project policy: perform light inspection only when useful. Check whether official GitHub/project page exists, README presence, visible training/evaluation instructions, requirements/environment files, and weak signals such as last update/stars/issues if easy. Do not run code or download large models/datasets. Use human-readable labels only: `Code: GitHub found - README visible`, `Code: GitHub found - README not confirmed`, `Code: project page found`, `Code: paper claims release, link not captured`, `Code: GitHub page found, but implementation not confirmed`, `Code: not found in this run`, and `Code: not checked deeply`. Do not show raw labels such as `code_not_found_on_official_page_or_existing_record`; do not claim reproducibility unless code was actually run, which is normally out of scope.
 - Gap policy: provide both paper-centric and gap-centric views; gaps use natural-language titles; list supporting paper full titles, venue/year, and links; separate author-stated limitations from inferred gaps; mark strength as strong, moderate, weak, or exploratory; do not force weak gaps.
 - Idea policy: ideas use natural-language titles; include supporting paper full titles and links; explain which observations led to the idea, feasibility, why it is not a minor tweak, a minimum experiment suggestion, and failure risk. Ideas appear after paper-by-paper learning, not before.
 - Default staged output: Markdown deep learning digest first. Generate PDF and/or PPTX only after Markdown approval and explicit user request.
+- Candidate table requirements: real title, venue/year, role, official link, PDF link or `PDF: not captured in this run`, code/project link when found, method family, concise Chinese method summary in Chinese learning mode, and verification note. No bare `PDF` tokens and no machine code labels.
+- Gap/idea requirements: no visible `G01/G02/I01/I02` labels; use natural-language titles; supporting papers must use full paper titles and links; minimum experiment suggestions should be short and high-level; do not overclaim gaps.
+- Strict QA and repair loop: after generating the Markdown, run the checklist in `templates/markdown_learning_digest_quality_checklist.md` before declaring final readiness. If QA fails, do not declare final-ready. Create a targeted repair plan, repair only failing sections, re-run QA, and state whether the digest is final-ready for personal learning, usable with caveats, or needs manual source/PDF review.
+- Quality target: do not guarantee publication-grade correctness. Aim for a high-quality personal learning Markdown digest, approximately 90%+ usable for learning when official/trusted sources are available. Prefer honest `pending`, `not captured`, and `not extracted in this run` labels over hallucinated completeness.
 - Do not claim publication-grade correctness or invent papers, links, code repositories, figures, captions, methods, experiments, datasets, metrics, or results.
 
 ## Required Factuality Rules
@@ -141,6 +152,20 @@ Default final report sections:
 15. References and source links
 16. Uncertainty / verification checklist
 
+Default Paper-Centric Deep Learning Digest sections:
+
+1. Table of contents
+2. 学习范围与使用方式
+3. 精选论文总览
+4. 精选论文逐篇深度精读
+5. 候选论文列表
+6. 候选论文方法分类
+7. Paper-to-Gap Matrix
+8. Research Gap Summary
+9. Ranked Ideas with Supporting Papers
+10. Source Coverage and Uncertainty Checklist
+11. 最终学习建议
+
 ## Resource Map
 
 Read only the resources needed for the user's task:
@@ -173,6 +198,7 @@ Use templates when producing matching artifacts:
 - `templates/figure_source_table.md`: figure source, caption, embedding, and uncertainty tracking.
 - `templates/ideas_with_paper_links.md`: natural-language idea table with supporting paper links.
 - `templates/source_coverage_checklist.md`: venue/year/source coverage and missing-risk checklist.
+- `templates/markdown_learning_digest_quality_checklist.md`: strict Markdown-only learning digest QA and repair gate.
 - `templates/paper_cluster_matrix.md`: cluster-driven synthesis.
 - `templates/gap_evidence_matrix.md`: evidence-backed gap analysis.
 - `templates/idea_seed_table.md`: paper-level idea seeds.

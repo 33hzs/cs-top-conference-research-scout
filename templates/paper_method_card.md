@@ -1,73 +1,113 @@
 # Paper Method Card
 
-Use full paper titles as primary identifiers. Do not use `P01/P02` as the visible label.
+Use full paper titles as primary identifiers. Do not use `P01/P02` as visible labels.
 
-## Paper Identity
+### [Number]. [Full Paper Title]
 
-- Full title:
+Basic metadata:
+
+- Venue/year:
 - Authors:
-- Venue / year:
 - Paper type:
-- Verification status:
-- Official paper URL:
-- PDF URL:
-- arXiv URL, if any:
-- Code / project URL, if available:
-- Code inspection status: not checked / light checked / unavailable
+- Official paper:
+- PDF:
+- Code / project:
+- Method family:
+- Source confidence:
 
-## Problem Addressed
+#### 一句话速览
 
-What problem does the paper address? Keep verified claims separate from interpretation.
+Write 1-2 concise Chinese sentences in Chinese learning mode. Preserve necessary English terms.
 
-## Method In 1-2 Sentences
+#### 方法专家解读
 
-Summarize the method clearly and briefly.
+Write 1-2 professional paragraphs. Explain:
 
-## Detailed Methodology Explanation
+- core technical idea;
+- teacher/student relationship when applicable;
+- what is being matched or transferred;
+- whether the method works at logits, features, attention, frequency, uncertainty, policy/search, evaluation, or another level;
+- how it differs from vanilla KD or related method families.
 
-- Core idea:
-- Architecture / algorithm:
-- Key modules:
-- Training objective / loss:
-- Data regime:
-- Inference or deployment design:
-- What is verified from the paper:
-- What is inferred interpretation:
+#### 学生友好解释
 
-## Main Figure Linkage
+Write 1-2 intuitive paragraphs. Explain:
 
-- Main figure number/name:
-- Original caption:
-- Figure source link / PDF page:
-- Embedded figure path, if local and allowed:
-- Not embedded reason, if applicable:
-- Figure inspection status: image-level inspected / caption-only inspected / not inspected
+- what the paper is doing in simple terms;
+- why the problem matters;
+- what the student should remember.
 
-## Experiments
+#### Methodology 拆解
+
+Write 5-8 substantive bullets. Do not fabricate details. Cover as applicable:
+
+- input / teacher / student / target;
+- logits / features / attention / frequency / objective;
+- loss design;
+- training flow;
+- evaluation flow;
+- assumptions;
+- why it helps;
+- possible failure mode.
+
+#### 实验与证据简表
 
 - Datasets:
 - Baselines:
 - Metrics:
-- Main results, if verified:
-- Ablations:
-- Evaluation limitations:
+- Main result pattern:
+- Ablation / diagnostic:
 
-## Main Innovation
+If a field is not safely extracted from current sources, write `not extracted in this run`.
 
-What is the real methodological contribution?
+#### 主图与 Figure Design Analysis
 
-## Limitations
+If a reliable local figure image exists in a local `research_runs/` output, embed it with a relative Markdown path:
 
-List author-stated limitations separately from inferred limitations.
+```markdown
+![short descriptive alt text](relative/path/to/figure.png)
+```
 
-## Reusable Ideas
+Show one short visible caption:
 
-Which ideas, modules, evaluation designs, writing patterns, or figure-design patterns can be reused?
+```markdown
+图：[figure number/title]. 来源：official PDF / official page.
+```
 
-## Related Natural-Language Gaps
+Put full source URL, original caption if available, local image path, and verification note inside a compact `<details>` block.
 
-Map this paper to gap titles, not gap IDs.
+If figure image is not available or source/caption/image mapping is not reliable, write:
 
-## Uncertainty Notes
+```text
+主图待提取：本轮未能可靠嵌入该论文主图，因此此处不做图像级分析。
+```
 
-What was not verified, not inspected, conflicting, or only inferred?
+Then provide limited text-only figure design explanation only if it is based on method/caption/source, and clearly say it is limited.
+
+Figure design analysis should discuss:
+
+- what the figure tries to communicate;
+- modules, arrows, data flow, loss flow, teacher-student paths;
+- placement of teacher/student/input/output/supervision;
+- why the author likely designed it this way;
+- what visual choices are worth learning;
+- how to borrow the design logic for future method figures;
+- what is confusing or incomplete.
+
+Do not expose standalone noisy fields such as `Figure status`, `Figure/source status`, `Local figure path`, `visual learning use only`, or `Figure: Figure 1, page 1 embedded sheet`.
+
+#### 创新点总结
+
+Write 3-5 paper-specific bullets.
+
+#### 局限与注意点
+
+Write 2-4 concrete bullets. Separate author-stated and inferred limitations only when author-stated limitations were actually extracted. Do not repeat generic formal-use caveats in every paper.
+
+#### 对后续 idea 的启发
+
+Write 2-4 paper-specific bullets.
+
+#### Uncertainty Notes
+
+Keep this concise. List only meaningful source/PDF/code/figure uncertainties not already covered in the global checklist.

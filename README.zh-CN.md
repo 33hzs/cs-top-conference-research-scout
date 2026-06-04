@@ -60,6 +60,22 @@ Learning Digest Mode v2 不是只找 gap 和 idea，而是 paper-first 的深度
 
 详见 [Paper-Centric Deep Learning Digest Mode](docs/PAPER_LEARNING_DIGEST_MODE.md) 和 [prompt examples](examples/paper_learning_digest_prompt.md)。
 
+### Markdown-only learning digest default
+
+Paper-Centric Deep Learning Digest Mode 现在默认产出一个完整的 Markdown-only 学习 digest。PPTX/PDF 只是可选导出，只有用户明确要求后才生成。
+
+默认学习 digest 要求：
+
+- selected papers 默认 10-15 篇，只有充分理由时最多扩展到 20 篇；
+- candidate papers 目标 30-50 篇；
+- deep-learning-style topic 的默认 venue scope 为 CVPR, ICCV, ECCV, NeurIPS/NIPS, ICLR, ICML, AAAI；
+- candidate rows 必须标注 selected core / candidate / background anchor / excluded boundary / unresolved source row；
+- selected paper sections 必须包含 方法专家解读、学生友好解释、methodology bullets、figure design analysis、创新点、局限、idea 启发和 实验与证据简表；
+- 只有 source/caption/image mapping 可靠时才嵌入真实论文图，且只放在本地 `research_runs/` 输出中；
+- paper figures 不提交到 GitHub；
+- code/project labels 必须是 human-readable labels，不使用 raw machine labels；
+- 声称 final-ready 之前必须运行 `templates/markdown_learning_digest_quality_checklist.md` 并修复失败项。
+
 ## Codex / Claude Code 使用方式
 
 Codex 示例：

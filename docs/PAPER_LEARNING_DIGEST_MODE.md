@@ -2,233 +2,213 @@
 
 ## Purpose
 
-Paper-Centric Deep Learning Digest Mode helps users learn a research direction paper by paper. It is designed for methodology understanding, real main-figure learning, figure-design sense, method taxonomy, paper-to-gap mapping, and idea inspiration.
+Paper-Centric Deep Learning Digest Mode helps a student or researcher learn a CS research direction paper by paper. It is for methodology understanding, figure-design sense, candidate landscape awareness, paper-to-gap mapping, and idea inspiration.
 
-Use this mode when the user wants to understand how a field works, not only to find publishable research gaps.
+It is not a pitch deck generator by default. It is not publication-grade literature review automation. The quality target is a high-quality personal learning Markdown digest, approximately 90%+ useful when official/trusted sources are available, with honest uncertainty labels where source coverage is incomplete.
 
-This mode strengthens the existing Paper-Centric Learning Digest Mode. Research Scout Mode and One-Step Research-to-PPT Mode remain unchanged.
+Research Scout Mode and One-Step Research-to-PPT Mode remain available. This mode is the default when the user asks to learn, study, summarize, teach, or build a paper-centric deep learning digest.
 
-## When To Use
+## Default Output
 
-Use this mode when the user asks to:
-
-- learn a research direction;
-- summarize core papers one by one;
-- understand methodology and model design;
-- analyze the main figure or method diagram of each selected paper;
-- compare methods across papers;
-- build method taxonomy and figure-design intuition;
-- map papers to gaps and idea inspiration;
-- prepare learning notes, reading group slides, or a teaching-oriented PPT outline.
-
-## Difference From Research Scout Mode
-
-| Mode | Main goal | Default organization | Typical deliverable |
-|---|---|---|---|
-| Research Scout Mode | Find gaps and feasible ideas | cluster/gap/idea-driven | research report + supervisor pitch outline |
-| One-Step Research-to-PPT Mode | End-to-end scout from topic to report/PPT outline | topic-to-deliverable workflow | candidate papers, gaps, ideas, report, PPT outline |
-| Paper-Centric Deep Learning Digest Mode | Learn papers deeply and build methodology / figure-design intuition | selected papers first, then taxonomy/gaps/ideas | deep learning digest, method cards, figure source table, reading PPT outline |
+- Main output: one complete Markdown file.
+- PPTX/PDF: optional exports only when explicitly requested after Markdown review.
+- The Markdown must be readable alone and include the source/uncertainty checklist.
+- Chinese learning mode should use Chinese explanation while preserving necessary English technical terms and original paper titles.
 
 ## Default Language Policy
 
 - Use Chinese for main explanations when the user requests Chinese learning material.
 - Keep paper titles in original English.
-- Keep professional terms in English where appropriate, such as `knowledge distillation`, `logits`, `feature maps`, `calibration`, `KL divergence`, `ECE`, `NLL`, and `teacher-student mismatch`.
-- At first mention, important terms may use a Chinese explanation plus the English term.
+- Preserve necessary English technical terms such as `knowledge distillation`, `logits`, `feature maps`, `calibration`, `KL divergence`, `ECE`, `NLL`, and `teacher-student mismatch`.
 - Venue names remain abbreviations, such as `CVPR 2024`, `ICLR 2024`, and `NeurIPS 2023`.
 
-## User-Facing Naming Policy
+## Difference From Research Scout Mode
 
-- Do not use `P01`, `P02`, `G01`, `I01`, or similar IDs as primary visible labels.
-- Use full paper titles as primary paper identifiers.
-- Tables may include a simple numeric order column, but each row must include the full paper title.
-- Research gaps and ideas must use natural-language names, not `G01/G02/I01/I02`.
-- Supporting papers for gaps and ideas must include full paper titles, venue/year, and links.
+| Mode | Main goal | Default organization | Typical deliverable |
+|---|---|---|---|
+| Research Scout Mode | Find gaps and feasible ideas | cluster/gap/idea-driven | research report and optional supervisor outline |
+| One-Step Research-to-PPT Mode | End-to-end scout from topic to report/outline | topic-to-deliverable workflow | candidate papers, gaps, ideas, report, optional PPT outline |
+| Paper-Centric Deep Learning Digest Mode | Learn papers deeply and build methodology / figure-design intuition | selected papers first, then candidates/taxonomy/gaps/ideas | one complete Markdown-only learning digest |
 
-## Search And Coverage Policy
+## Default Scope
 
-- Perform comprehensive coverage within the user-specified venues, years, and trusted sources.
-- Do not claim absolute completeness. Use wording such as: "comprehensive within checked official/trusted sources."
-- Output a coverage checklist: venue, year, source, search method, and status.
-- Output possible missing-source risks.
-- Do not fabricate papers, links, venues, years, code repositories, figures, captions, datasets, metrics, or results.
+When the user does not specify:
 
-The source coverage checklist must be visible in the final digest, not hidden in internal notes.
+- Venue scope: CVPR, ICCV, ECCV, NeurIPS/NIPS, ICLR, ICML, AAAI.
+- Time preference: recent 3-5 years.
+- Older foundational anchors: include only when useful.
+- Selected papers: 10-15 by default, max 20 if strongly justified.
+- Candidate papers: 30-50 when feasible.
+- Exclusions: dataset distillation, dataset condensation, synthetic dataset generation, and coreset construction unless explicitly requested.
 
-## Paper Selection Defaults
+## Stage 1: Scope Lock
 
-- Candidate pool: 30-50 papers when feasible.
-- Selected/core papers: default 10-15, expandable to 20 if enough verified high-quality papers exist.
-- If fewer than 10 selected papers exist, explain why and do not fabricate.
-- Selected papers require deeper reading and figure work.
-- Candidate papers require true source verification and meaningful one-line analysis, but not figure extraction by default.
+Parse:
 
-## Selected Paper Requirements
+- user topic and keywords;
+- venue range;
+- time range;
+- output language;
+- selected paper count;
+- candidate paper count;
+- exclusions and boundary topics.
 
-For each selected paper, include:
+If missing, apply defaults and state assumptions briefly near the beginning of the Markdown.
+
+## Stage 2: Source Verification
+
+For every selected paper, require:
 
 - full title;
 - authors;
 - venue/year;
 - paper type;
-- official paper link;
+- official page;
 - PDF link;
-- code/project link if available;
-- verification status;
-- problem addressed;
-- method in 1-2 sentences;
-- detailed methodology explanation;
-- true main figure image if available;
-- figure number;
-- original caption;
-- figure source link / PDF link / page;
-- explanation of what the figure shows;
-- analysis of how the authors designed the figure;
-- how a student could learn from or redraw the figure;
-- main innovation;
-- experiments, datasets, baselines, metrics, and main results if verified;
-- limitations;
-- reusable ideas;
-- writing/figure-design patterns;
-- uncertainty notes.
+- code/project link or human-readable code status;
+- source confidence.
 
-Use `templates/paper_method_card.md`, `templates/main_figure_analysis_card.md`, and `templates/figure_source_table.md`.
+Rules:
 
-## Candidate Paper Requirements
+- arXiv is preprint/background only unless independently verified.
+- DBLP is metadata-only unless official proceedings evidence exists.
+- OpenReview acceptance requires explicit accepted/poster/oral/spotlight evidence.
+- CVF verifies CVPR/ICCV/ECCV main proceedings only.
+- Do not fabricate links, papers, code repositories, figures, captions, datasets, metrics, formulas, limitations, or results.
 
-For each candidate paper, include:
+## Stage 3: Paper Role Classification
+
+Every record must be labeled as one of:
+
+- selected core;
+- candidate;
+- background anchor;
+- excluded boundary;
+- unresolved source row.
+
+The candidate table must not imply all records are selected. Rows without a real title or venue/year must not enter the candidate table; move them to unresolved notes.
+
+## Stage 4: Markdown Deep Reading Generation
+
+Each selected paper section must include:
 
 - full title;
-- authors;
 - venue/year;
-- paper type;
+- authors;
 - official link;
-- PDF link if available;
-- code/project link if available;
+- PDF link;
+- code/project link or human-readable code status;
 - method family;
-- method in one sentence;
-- why it is candidate rather than selected;
-- selection priority;
-- verification status;
-- source uncertainty;
-- lightweight GitHub/code status if available.
+- 一句话速览;
+- 方法专家解读;
+- 学生友好解释;
+- 5-8 methodology bullets;
+- 主图与 Figure Design Analysis;
+- 创新点总结;
+- 局限与注意点;
+- 对后续 idea 的启发;
+- 实验与证据简表 with conservative extracted/not-extracted fields.
 
-Use `templates/candidate_paper_list.md`.
-
-## GitHub / Code Checking Policy
-
-Code checking is light inspection only:
-
-- Check whether an official GitHub/project page exists.
-- Check README presence.
-- Check training/evaluation instructions if visible.
-- Check requirements/environment files if visible.
-- Check last update, stars, and issues only as weak signals if easy.
-- Do not run code.
-- Do not download large models or datasets.
-- Do not make code availability an absolute requirement.
-
-A high-value method without code can remain selected, but mark: high method value, low reproducibility. A paper with no code or poor code can be downgraded if reproducibility is important for the user's goal.
+Use `templates/paper_method_card.md` and `templates/main_figure_analysis_card.md`.
 
 ## Figure Policy
 
-- Selected papers should include at least one true main figure when available.
-- If multiple figures are central, include up to 2-3.
-- Every embedded figure must include figure number, original caption, and source.
-- If image extraction fails, include figure number, caption, source, and "not embedded reason."
-- Candidate papers do not need figure extraction by default.
-- Main figure analysis must be based on an official PDF, official paper page, or user-provided figure.
-- If not inspected, mark clearly as `not inspected`.
-- Do not fabricate figure details.
-- Materials containing paper figures should stay local in `research_runs/` and should not be committed to GitHub.
+- Use real paper figures only when source/caption/image mapping is reliable.
+- Embed real figures using local relative Markdown paths only in `research_runs/` outputs.
+- Do not commit paper figures to GitHub.
+- Missing figures should be cleanly marked as figure pending.
+- Do not use ugly placeholder boxes.
+- Do not use mismatched images.
+- Do not create AI-generated replacement paper figures.
+- Figure source/caption details should be compact, preferably in `<details>` blocks.
+- Do not expose noisy fields such as `Figure status`, `Local figure path`, or `visual learning use only` in selected overview.
 
-## Default Output Order
+## Code / Project Policy
 
-1. Short scope and coverage summary.
-2. Selected paper list.
-3. Selected papers one by one, paper-first.
-4. Candidate paper list and method classification.
-5. Method taxonomy.
-6. Paper-to-gap matrix.
-7. Research gap summary table.
-8. Ranked idea inspiration table.
-9. Short minimum experiment suggestions.
-10. Source coverage, uncertainty, and verification checklist.
+Use human-readable labels only:
 
-## Gap Policy
+- `Code: GitHub found - README visible`
+- `Code: GitHub found - README not confirmed`
+- `Code: project page found`
+- `Code: paper claims release, link not captured`
+- `Code: GitHub page found, but implementation not confirmed`
+- `Code: not found in this run`
+- `Code: not checked deeply`
 
-- Provide both gap-centric and paper-centric views.
-- Gaps must be natural-language titles, not `G01/G02`.
-- Each gap should list supporting paper full titles, venue/year, and links.
-- Separate author-stated limitations from inferred gaps.
-- Mark gap strength: strong, moderate, weak, exploratory.
-- Do not force weak gaps.
+Do not show raw labels such as `code_not_found_on_official_page_or_existing_record`, `not_checked`, `light_checked_readme_visible`, `code_link_found_but_readme_not_confirmed`, or `unverified`.
 
-Use `templates/paper_to_gap_matrix.md` and `templates/gap_evidence_matrix.md`.
+Do not claim reproducibility unless code was actually run. Code execution is normally out of scope.
 
-## Idea Policy
+## Stage 5: Candidate And Synthesis Sections
 
-- Ideas must use natural-language titles, not `I01/I02`.
-- Each idea must include supporting paper full titles and links.
-- Explain which paper observations led to the idea.
-- Explain feasibility.
-- Explain why it is not just a minor tweak.
-- Give a short minimum experiment suggestion.
-- Explain failure risk.
-- Ideas appear after the paper-by-paper section, not before.
+Final Markdown must include:
 
-Use `templates/ideas_with_paper_links.md`.
+- selected papers overview;
+- selected papers deep reading;
+- candidate papers table;
+- candidate method taxonomy;
+- Paper-to-Gap Matrix;
+- Research Gap Summary;
+- Ranked Ideas with Supporting Papers;
+- Source Coverage and Uncertainty Checklist;
+- final learning advice.
 
-## Output Format Policy
+Candidate table requirements:
 
-Default staged workflow:
+- real title;
+- venue/year;
+- role;
+- official link;
+- PDF link or `PDF: not captured in this run`;
+- code/project link when found;
+- method family;
+- concise Chinese method summary in Chinese learning mode;
+- verification note.
 
-1. Markdown deep learning digest first.
-2. PDF and/or PPTX only after Markdown approval.
+No bare `PDF` tokens. No machine code labels.
 
-Local-only figure-embedded outputs should remain under `research_runs/`. Do not add figure-embedded outputs to GitHub.
+Gap and idea requirements:
 
-## Expected Files For A Deep Learning Digest Run
+- No `G01/G02/I01/I02` visible labels.
+- Use natural-language titles.
+- Supporting papers must use full paper titles and links.
+- Minimum experiment suggestions should be short and high-level.
+- Do not overclaim gaps.
 
-Suggested local output files:
+Use `templates/deep_learning_digest_report.md`, `templates/candidate_paper_list.md`, `templates/paper_to_gap_matrix.md`, and `templates/ideas_with_paper_links.md`.
 
-- `deep_learning_digest_report.md`
-- `selected_paper_method_cards.md`
-- `candidate_paper_list.md`
-- `figure_source_table.md`
-- `method_taxonomy_table.md`
-- `paper_to_gap_matrix.md`
-- `gap_evidence_matrix.md`
-- `ideas_with_paper_links.md`
-- `source_coverage_checklist.md`
-- `learning_deck_outline.md`
+## Stage 6: Strict QA And Repair Loop
 
-## PPT / PDF Output Guidance
+Before declaring final readiness, run `templates/markdown_learning_digest_quality_checklist.md`.
 
-Learning-oriented PPTs should teach the field, not only pitch a project.
+QA must verify structure, selected-paper depth, candidate table semantics, source/code labels, figure mapping, gap/idea naming, excluded boundaries, and Git hygiene.
 
-Suggested structure:
+If QA fails:
 
-1. topic and learning goal;
-2. coverage checklist and paper selection;
-3. method taxonomy;
-4. selected papers one by one;
-5. representative main figure analysis;
-6. figure-design patterns;
-7. candidate-paper method map;
-8. paper-to-gap matrix;
-9. gap summary;
-10. idea inspiration table;
-11. minimum experiment suggestions;
-12. reading checklist and next steps.
+- Do not declare final-ready.
+- Create a targeted repair plan.
+- Repair only failing sections.
+- Re-run QA.
+- Final response must say whether the output is final-ready for personal learning, usable with caveats, or needs manual source/PDF review.
 
-PPTX or PDF should only be generated when a PPTX/PDF-capable tool is available and the user explicitly requests it after Markdown review.
+## Required Final Markdown Sections
+
+1. Table of contents
+2. 学习范围与使用方式
+3. 精选论文总览
+4. 精选论文逐篇深度精读
+5. 候选论文列表
+6. 候选论文方法分类
+7. Paper-to-Gap Matrix
+8. Research Gap Summary
+9. Ranked Ideas with Supporting Papers
+10. Source Coverage and Uncertainty Checklist
+11. 最终学习建议
 
 ## Cautions
 
-- Main figure analysis requires official PDF, official paper page, or user-provided figure inspection.
-- Methodology analysis is weaker if only title/abstract metadata was inspected.
+- Prefer `not captured`, `not extracted in this run`, `figure pending`, and `not checked deeply` over hallucinated completeness.
 - Candidate papers do not need figure extraction, but they still need source verification.
-- Mark uninspected figures and unverified method details clearly.
-- Do not claim publication-grade correctness.
+- Methodology analysis is weaker if only title/abstract metadata was inspected.
 - Do not treat arXiv-only papers as accepted conference papers.
+- Do not generate PPTX/PDF by default.

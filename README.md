@@ -8,9 +8,9 @@
 ![Agent Skill](https://img.shields.io/badge/agent%20skill-Codex%20%7C%20Claude%20Code%20%7C%20Cursor-purple)
 ![Status](https://img.shields.io/badge/status-controlled%20workflow-orange)
 
-From research topics to verified papers, evidence-backed gaps, ranked ideas, and supervisor-ready PPT outlines.
+From research topics to verified papers, Markdown-only learning digests, evidence-backed gaps, ranked ideas, and optional supervisor-ready PPT outlines.
 
-`cs-top-conference-research-scout` is a reusable Agent Skill for computer science research scouting. It helps Codex, Claude Code, Cursor, and similar AI coding/research agents structure top-conference literature search, paper verification, candidate screening, gap analysis, idea generation, report writing, and academic PPT outline creation.
+`cs-top-conference-research-scout` is a reusable Agent Skill for computer science research scouting and paper-centric self-learning. It helps Codex, Claude Code, Cursor, and similar AI coding/research agents structure top-conference literature search, paper verification, candidate screening, methodology learning, figure-design analysis, gap analysis, idea generation, Markdown report writing, and optional academic PPT outline creation.
 
 ## Why This Project Is Useful
 
@@ -18,14 +18,15 @@ From research topics to verified papers, evidence-backed gaps, ranked ideas, and
 - Prevents arXiv/preprint confusion by keeping accepted venue status explicit.
 - Forces research gaps to be supported by traceable evidence.
 - Avoids idea hallucination by allowing weak ideas to be rejected.
-- Turns literature review work into supervisor-ready report and PPT outline material.
+- Turns literature review work into standalone Markdown learning notes and optional supervisor-ready outline material.
 - Works with Codex, Claude Code, Cursor, and similar agents that can follow `SKILL.md`.
 
 ## What This Project Is
 
 - A controlled research-scouting workflow for computer science topics.
 - A reusable Agent Skill with `SKILL.md`, references, templates, examples, tests, and safe local helper scripts.
-- A one-step topic-to-report-to-PPT-outline workflow when the user provides a topic and optional venue/time scope.
+- A one-step topic-to-report workflow when the user provides a topic and optional venue/time scope, with optional PPT outline export.
+- A Markdown-only Paper-Centric Deep Learning Digest workflow for learning important papers, methodology, figure-design sense, candidate landscape, gaps, and idea inspiration.
 - A provenance-preserving workflow with optional no-key adapters for DBLP, ACL Anthology, OpenReview, CVF, and arXiv.
 
 ## What This Project Is Not
@@ -47,7 +48,7 @@ Recommended input: topic, keywords, venue scope, time window, paper-type rules, 
 Copyable prompt for Codex / Claude Code / Cursor:
 
 ```text
-Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS]. Find candidate papers, select at least 10 core papers if enough verified papers exist, build a Gap Evidence Matrix, rank research ideas, and generate a supervisor-meeting PPT outline. Generate PPTX only if supported. Preserve provenance and uncertainty.
+Use cs-top-conference-research-scout to scout [TOPIC] from [VENUES] during [YEARS]. Find candidate papers, select at least 10 core papers if enough verified papers exist, build a Gap Evidence Matrix, rank research ideas, and produce a final Markdown report. Generate a supervisor-meeting PPT outline, PPTX, or PDF only if explicitly requested. Preserve provenance and uncertainty.
 ```
 
 Expected one-step outputs:
@@ -59,12 +60,12 @@ Expected one-step outputs:
 - Gap Evidence Matrix;
 - ranked research ideas;
 - final Markdown report;
-- supervisor-meeting PPT outline;
+- optional supervisor-meeting PPT outline;
 - PPTX only if explicitly requested and PPTX-capable tooling is available.
 
 ## Learning Digest Mode
 
-Research Scout Mode finds gaps and research ideas. Paper-Centric Learning Digest Mode helps users learn a direction paper by paper.
+Research Scout Mode finds gaps and research ideas. Paper-Centric Learning Digest Mode helps users learn a direction paper by paper. Its default final output is one complete Markdown file, not a pitch deck.
 
 Use Learning Digest Mode when you want to build methodology sense and figure-design sense:
 
@@ -74,21 +75,25 @@ Use Learning Digest Mode when you want to build methodology sense and figure-des
 - paper-to-gap matrix;
 - Gap Evidence Matrix;
 - ranked ideas with supporting paper names and links;
-- learning-oriented Markdown notes or PPT outline.
+- learning-oriented Markdown notes.
+- optional PPT outline only when requested.
 
-Main figure analysis requires official PDF, official paper page, or user-provided figure inspection. If the full paper or figure was not read, the digest should mark that field as `not inspected`.
+Main figure analysis requires official PDF, official paper page, or user-provided figure inspection. If a reliable figure image/caption mapping is not available, the digest should use a clean figure-pending note instead of a placeholder or mismatched image.
 
 ### Learning Digest Mode v2: Paper-Centric Deep Learning
 
 Learning Digest Mode v2 is not just gap and idea finding. It is a paper-first deep learning workflow for understanding methodology, real main figures, figure-design patterns, method families, paper-to-gap mapping, and idea inspiration.
 
-- Selected papers and candidate papers are separated: selected papers receive deeper methodology and figure analysis; candidate papers receive verified metadata, method classification, priority, and uncertainty notes.
-- Selected papers should include true main figure sources when available: figure number, original caption, official PDF/page source, embedded local figure if allowed, and a clear `not inspected` or not-embedded reason when needed.
+- Selected papers and candidate papers are separated: selected papers receive deeper methodology, figure design analysis, evidence tables, and paper-specific idea inspiration; candidate papers receive verified metadata, role classification, method family, and uncertainty notes.
+- Selected papers should include true main figure sources when available: figure number, original caption, official PDF/page source, embedded local figure only inside local `research_runs/` outputs, and a clean figure-pending note when needed.
+- Candidate tables distinguish `selected core`, `candidate`, `background anchor`, `excluded boundary`, and unresolved rows. They must not imply all records are selected.
+- Candidate tables use real PDF links or `PDF: not captured in this run`, and human-readable code labels only.
 - Gaps and ideas use natural-language names and cite supporting papers by full title, venue/year, and link.
 - Coverage is described as comprehensive within checked official/trusted sources, not absolute completeness.
 - Figure-embedded outputs and paper figures should stay local under `research_runs/` and should not be committed to GitHub.
+- A strict Markdown quality gate and targeted repair loop must pass before the digest is called final-ready for personal learning.
 
-See [Paper-Centric Deep Learning Digest Mode](docs/PAPER_LEARNING_DIGEST_MODE.md) and the [prompt examples](examples/paper_learning_digest_prompt.md).
+See [Paper-Centric Deep Learning Digest Mode](docs/PAPER_LEARNING_DIGEST_MODE.md), the [Markdown digest quality gate](templates/markdown_learning_digest_quality_checklist.md), and the [prompt examples](examples/paper_learning_digest_prompt.md).
 
 ## Workflow
 
@@ -239,6 +244,7 @@ research_runs/<topic>/
 - [Usage guide](docs/USAGE_GUIDE.md)
 - [One-step research-to-PPT workflow](docs/ONE_STEP_RESEARCH_TO_PPT.md)
 - [Paper-centric learning digest mode](docs/PAPER_LEARNING_DIGEST_MODE.md)
+- [Markdown learning digest quality checklist](templates/markdown_learning_digest_quality_checklist.md)
 - [Workflow overview](docs/WORKFLOW_OVERVIEW.md)
 - [Validation guide](docs/VALIDATION_GUIDE.md)
 - [v0.5.0 release notes](RELEASE_NOTES_v0.5.0_DRAFT.md)
@@ -274,6 +280,10 @@ Users can override venues and tiers for a specific run.
 ### Can it generate PPTX?
 
 PPTX is optional and not generated by default. The skill produces a Markdown PPT outline first. Convert to PPTX only when the user explicitly requests it and PPTX-capable tooling is available.
+
+### What is the default output for learning mode?
+
+One complete Markdown-only paper-centric learning digest. PPTX/PDF exports are optional and should be generated only after explicit user request.
 
 ### Can it guarantee all relevant papers?
 
