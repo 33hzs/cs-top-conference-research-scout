@@ -3,7 +3,7 @@
 [English](README.md) | [简体中文](README.zh-CN.md)
 
 ![License](https://img.shields.io/badge/license-Apache--2.0-blue)
-![Version](https://img.shields.io/badge/version-v0.5.0-brightgreen)
+![Version](https://img.shields.io/badge/version-v0.5.1-brightgreen)
 ![Python](https://img.shields.io/badge/python-3.x-blue)
 ![Agent Skill](https://img.shields.io/badge/agent%20skill-Codex%20%7C%20Claude%20Code%20%7C%20Cursor-purple)
 ![Status](https://img.shields.io/badge/status-controlled%20workflow-orange)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 - 2026-10-21
+
+- Maintenance release: resumed active maintenance of the project.
+- Reviewed project documentation and release metadata for currency; documentation set (README, guides, examples) confirmed aligned with the v0.5.x workflows.
+- No functional changes to the research scout or learning digest workflows.
+
 ## 0.5.0 - 2026-06-03
 
 - Added one-step research-to-PPT workflow guidance for Codex, Claude Code, Cursor, and similar agents.
